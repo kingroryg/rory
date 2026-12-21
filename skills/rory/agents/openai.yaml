@@ -1,0 +1,7 @@
+interface:
+  display_name: "Rory"
+  short_description: "Coordinate code, design, marketing and defensive work"
+  default_prompt: "Use $rory to decide how to tackle this task, do the work, and verify the result."
+
+policy:
+  allow_implicit_invocation: true
