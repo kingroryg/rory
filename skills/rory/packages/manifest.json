@@ -180,7 +180,7 @@
     "revision": "90606af73c0848bc7d86e011a2e305c83961e0b3",
     "archives": {
       "marketing.zip": {
-        "sha256": "1fd17e787958927e38159e4ea64640f90138a5824bb7884b5bff086da92e646e",
+        "sha256": "b121a0a79d2dc95961db5222e681f3ea5f07784ea71e105928e6795eebf4f631",
         "files": 670
       }
     },
@@ -190,8 +190,9 @@
         "sha256": "3565cf1e080c45df995d6c4dee9b6b778a682bbd4196a225652ce6c4df47019c"
       },
       "skills/ad-creative/SKILL.md": {
-        "git_blob": "033a5c512d4d5141d44ff6ab4736be71272d9c2c",
-        "sha256": "2225a25c17ed564b1563e22f491d90e6d211e2bca7699bfb710918e3dbf48d14"
+        "git_blob": "4f21e1210414f69a6193c5e26f819d83a7713908",
+        "sha256": "3f5174de2e151c62d10bcf6d06c8656df0cadd9cf8ed21f82e457a7e04eca4af",
+        "source_git_blob": "033a5c512d4d5141d44ff6ab4736be71272d9c2c"
       },
       "skills/ads/SKILL.md": {
         "git_blob": "d8ddba6d0df4e4d3b77d87793589c1e08b00a9b5",
@@ -282,8 +283,9 @@
         "sha256": "78543fcccc274acb5046e78808895c7caf9e20a23b2ad93e9c74e2af6f558a74"
       },
       "skills/influencer-marketing/SKILL.md": {
-        "git_blob": "aa129f4f20c31430b3e5b523d9494dc6a3053bb0",
-        "sha256": "367e9ee7a88ca9280206858e76d795dc89eaea2a2ddaa6786ece8a089c11e4e5"
+        "git_blob": "9eff2c1d81a8c7d9f7ec5d5c3d6f3de02875cf23",
+        "sha256": "ddd8d426a91026796b5b133fe925441eb990f84297183a25a1c5023c613c6ae1",
+        "source_git_blob": "aa129f4f20c31430b3e5b523d9494dc6a3053bb0"
       },
       "skills/launch/SKILL.md": {
         "git_blob": "f9b392c590f83b7bd839554798c3ae7f24aa37fe",
@@ -350,8 +352,9 @@
         "sha256": "d8e9880a180c261ba570d0c3a3361e7c6495fd3dd219f551dab847e1e2951c4a"
       },
       "skills/public-relations/SKILL.md": {
-        "git_blob": "f42a9678f707f75b03fe299e3f7d3924648ec888",
-        "sha256": "e97ecd0ecb73a5f163086482a99cd9674e26162308a0f69e58c44d9c1787e3f9"
+        "git_blob": "ea42fc495d4fc0e063874f91256d78f17d06c19b",
+        "sha256": "c43d8ecd333f61a7f1a85b266350ed9fc616297e98cb0b837de546a161da61f8",
+        "source_git_blob": "f42a9678f707f75b03fe299e3f7d3924648ec888"
       },
       "skills/referrals/SKILL.md": {
         "git_blob": "4d77fc7190fd102a13e2a24d0cda65c519165fac",

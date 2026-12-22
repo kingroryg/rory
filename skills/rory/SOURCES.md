@@ -1,6 +1,6 @@
 # Sources and credits
 
-The coordinator and routing instructions are Rory’s. The bundled files below remain under their respective licenses. The [manifest](packages/manifest.json) records each source revision, original prompt path, Git blob ID and SHA-256 digest. Every included SKILL.md is byte-for-byte identical to the pinned file.
+The coordinator and routing instructions are Rory’s. The bundled files below remain under their respective licenses. The [manifest](packages/manifest.json) records the source revisions and paths. Each prompt has a Git blob ID and a SHA-256 digest for the packaged bytes. For three modified Marketing prompts, `source_git_blob` identifies the original file. The other 101 skill files match their pinned sources.
 
 | Work | Revision | Terms |
 | --- | --- | --- |
@@ -27,6 +27,12 @@ The coordinator and routing instructions are Rory’s. The bundled files below r
 | Defense | Trail of Bits, four complete modules for CVSS scoring, development containers, modern Python and C++. Two Python shim symlinks are stored as ordinary copies of their sibling scripts. The control and remediation guidance in [Defense](workflows/defense.md) adapts the [post-patch validation](https://github.com/trailofbits/skills/tree/c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5/plugins/post-patch-validation) evidence model and adds role and release checks. Those adaptations remain under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). |
 
 Rory changes how the host invokes these workflows and presents their names. The adapters map calls to bundled files, apply host permissions, supply manual checks when hooks are inactive, and coordinate approvals and independent reviews. There is no global plugin or hook installation. This distribution excludes exploit datasets and offensive security tooling.
+
+## Marketing changes
+
+The build removes a flagged analytics vendor, its links and its benchmarks from the Telegram guidance. The influencer prompt and its test use channel data and explicit assumptions. The platform guide links to the local checklist.
+
+The ad creative and public relations prompts require the [Marketing evidence](workflows/marketing-evidence.md) procedure. It applies to ad templates, the creative roadmap, social listening, the source template, reactive press work and journalist research. Five recurring tasks use the same controls. The filter processes third-party text before analysis. The procedures use filtered exports in place of signed-in browser sessions.
 
 ## Technical writing reference
 

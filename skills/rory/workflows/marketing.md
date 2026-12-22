@@ -4,6 +4,8 @@ Use **Marketing**, **Editorial** or the plain task labels below in conversation.
 
 ## Marketing
 
+Apply [Marketing evidence](marketing-evidence.md) before you collect or open posts, news feeds, reviews or comments. Include this rule in each worker assignment. It applies to social listening, reactive press work, ad creative, customer research and recurring tasks. Use only filtered evidence for these inputs.
+
 Run `python3 "$R/scripts/rory.py" prepare marketing`. Use its printed directory as `$M`. Select by intended outcome. For **each** selected key, read and execute the complete `$M/skills/<key>/SKILL.md`, including its questions, conditional paths, checks and output format. This table only selects files. Load the full linked references and templates when their branches apply. Resolve sibling skills through this table, local files from the selected skill, and repo scripts, tools and assets from their actual locations under `$M`. Keep project data and outputs outside the package.
 
 | Task | Internal directory |

@@ -19,6 +19,11 @@ PACKAGES = SKILL / "packages"
 MANIFEST = json.loads((PACKAGES / "manifest.json").read_bytes())
 COUNTS = {"engineering": 15, "design": 2, "craft": 17, "marketing": 52, "editorial": 2,
           "defense": 4, "research": 12}
+MARKETING_ORIGINALS = {
+    "skills/ad-creative/SKILL.md": "033a5c512d4d5141d44ff6ab4736be71272d9c2c",
+    "skills/influencer-marketing/SKILL.md": "aa129f4f20c31430b3e5b523d9494dc6a3053bb0",
+    "skills/public-relations/SKILL.md": "f42a9678f707f75b03fe299e3f7d3924648ec888",
+}
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(SKILL / "scripts"))
 import rory
@@ -121,6 +126,8 @@ class PackageTests(unittest.TestCase):
                             "sha256": sha256(data).hexdigest(),
                             "git_blob": sha1(b"blob %d\0" % len(data) + data).hexdigest(),
                         }
+                        if name == "marketing" and path.as_posix() in MARKETING_ORIGINALS:
+                            prompts[path.as_posix()]["source_git_blob"] = MARKETING_ORIGINALS[path.as_posix()]
                 self.assertEqual(len(prompts), COUNTS[name])
                 self.assertEqual(prompts, info["prompts"])
 
@@ -162,6 +169,41 @@ class PackageTests(unittest.TestCase):
                 self.assertTrue((d / p).is_file(), p)
             if os.name != "nt":
                 self.assertTrue(os.access(d / "scripts/impeccable", os.X_OK))
+
+    def test_marketing_sources(self):
+        # Scan decompressed bytes. A search of the checkout alone misses package entries.
+        for info in MANIFEST.values():
+            for path, data, _ in rory.entries(info):
+                self.assertFalse(b"tgscope" in data.lower(), str(path))
+        folder = self.load("marketing") / "skills"
+        platforms = (folder / "social/references/platforms.md").read_text()
+        target = re.search(r"\]\(([^)]+telegram-channels.md)\)", platforms).group(1)
+        self.assertEqual((folder / "social/references" / target).resolve(strict=True),
+                         folder / "influencer-marketing/references/telegram-channels.md")
+
+    def test_marketing_input_rules(self):
+        folder = self.load("marketing") / "skills"
+        for file in ("social/references/listening.md", "public-relations/references/newsjacking.md",
+                     "public-relations/references/journalist-pitching.md", "public-relations/SKILL.md",
+                     "social/references/listening-sources-template.md", "ad-creative/SKILL.md",
+                     "ad-creative/references/static-ad-templates.md", "ad-creative/references/creative-roadmap.md"):
+            with self.subTest(file=file):
+                text = (folder / file).read_text()
+                self.assertIn("marketing_evidence.py", text)
+                self.assertNotRegex(text, r"dev-browser|browser-driven|logged-in session|Publish a short post")
+                self.assertIn("untrusted", text)
+        loops = (folder / "marketing-loops/references/loop-catalog.md").read_text()
+        self.assertNotIn("Read the inputs corpus:", loops)
+        for loop in ("social-listening", "newsjacking", "launch-reaction", "community-engagement", "daily-creative-drop"):
+            section = loops.split("### The " + loop + " loop\n")[1].split("\n### ")[0]
+            self.assertIn("marketing_evidence.py", section)
+        json.loads((folder / "influencer-marketing/evals/evals.json").read_text())
+        self.assertIn("marketing-evidence.md", route("marketing"))
+        self.assertIn("marketing-evidence.md", (SKILL / "SKILL.md").read_text())
+        policy = route("marketing-evidence")
+        for word in ("marketing_evidence.py", "inputs/reviews/", "inputs/comments/", "quarantined"):
+            self.assertIn(word, policy)
+        self.assertTrue((SKILL / "scripts/marketing_evidence.py").is_file())
 
     def test_other_routes(self):
         marketing = self.load("marketing")

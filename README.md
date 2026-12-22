@@ -25,7 +25,7 @@ Codex CLI uses the dollar prefix for skills. You can also select Rory in `/skill
 
 ## What runs
 
-[The coordinator](skills/rory/SKILL.md) opens the applicable routing instructions. Those load the **complete original prompts** and their tools from this installation. Install the whole skill directory. You never need to invoke the internal workflows separately.
+[The coordinator](skills/rory/SKILL.md) opens the applicable routing instructions. Those load the full workflows and their tools from this installation. Three Marketing prompts include [safety changes](skills/rory/SOURCES.md). Install the whole skill directory. You never need to invoke the internal workflows separately.
 
 | Workflow | What it handles |
 | --- | --- |
@@ -66,6 +66,12 @@ python3 skills/rory/scripts/ste.py description overview.md
 
 Omit the file name to use standard input. Exit code 0 indicates no findings. Code 1 indicates a possible problem. Code 2 indicates an input error.
 
+## Customer feedback and social posts
+
+Rory uses a [local filter](skills/rory/workflows/marketing-evidence.md) for public posts, news feeds, customer reviews and campaign comments. It removes links and hidden markup. It withholds records that match common instructions or secret formats. The filter does not use the network. Detection can miss harmful text or exclude useful feedback. Treat every result as untrusted data.
+
+Use filtered exports for LinkedIn, X and RSS. The public query examples for Reddit, Hacker News and Bluesky use Bash, curl and jq. They send the public query to the selected service. Keep private information out of queries. Rory prepares drafts for review.
+
 ## Requirements and behavior
 
 - Python 3.9+ unpacks the selected workflow locally. The full install is about 99 MiB including a photo library. Verified files are cached under `~/.cache/rory` by default. Set `RORY_CACHE` to a private writable directory to override it.
@@ -80,6 +86,7 @@ For a local checkout, `./install.sh` links both personal skill directories if fr
 ```sh
 python3 skills/rory/scripts/rory.py verify
 python3 tests/check.py
+python3 tests/marketing_evidence.py
 python3 tests/ste.py
 ./tests/install.sh
 python3 tests/hosts.py  # optional, with both CLIs installed
@@ -94,4 +101,4 @@ The host check uses discovery only. The [practice tasks](tests/scenarios.md) exe
 3. For Editorial, include `<directory>/voice-sources/` for the second source under `additional_sources`.
 4. Run `python3 tools/build.py <directory> --check` with the GitHub CLI available.
 
-The builder compares each file with the Git data and checks the archived content and mode. Use `--only research` to check the research package alone. For an offline check, supply cached Git tree responses in `<key>-tree.json` and add `--offline`. Omit `--check` to rebuild.
+The builder verifies each input against Git before it applies the [Marketing changes](tools/marketing.py). It checks the archived content and mode. Use `--only marketing` to check the marketing package alone. For an offline check, supply cached Git tree responses in `<key>-tree.json` and add `--offline`. Omit `--check` to rebuild.

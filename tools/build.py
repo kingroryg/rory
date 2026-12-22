@@ -8,6 +8,8 @@ import subprocess
 import tempfile
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
+from marketing import marketing_file
+
 PACKAGES = Path(__file__).resolve().parents[1] / "skills/rory/packages"
 # GitHub repository, revision, selected directories (trailing slash) or files.
 SOURCES = {
@@ -105,10 +107,15 @@ def build(name, location, offline, output):
             for prefix, root, tree, selections in inputs:
                 subset = {p: e for p, e in tree.items() if p.startswith(PHOTOS) == (part == "photographs")}
                 for path, data, mode, sha in files(root, subset, selections):
+                    if name == "marketing":
+                        data = marketing_file(path, data)
                     if prefix:
                         path = f"{prefix}/{path}"
                     if path.endswith("/SKILL.md"):
-                        prompts[path] = {"git_blob": sha, "sha256": digest(data)}
+                        packaged = hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
+                        prompts[path] = {"git_blob": packaged, "sha256": digest(data)}
+                        if packaged != sha:
+                            prompts[path]["source_git_blob"] = sha
                     elif name == "research" and path.endswith(".md"):
                         instructions[path] = {"git_blob": sha, "sha256": digest(data)}
                     info = ZipInfo(path)
