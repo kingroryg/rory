@@ -38,6 +38,10 @@ Check dependencies at the point of use. The plan helpers use Bash and Git. The v
 | Investigate a workflow session | `diagnosing-superpowers` with its case template, seven analyst dimensions, evidence rules and redaction process. Keep external posting subject to explicit approval. |
 | Completion, fix claim, commit or PR | `verification-before-completion` for fresh evidence. Use `finishing-a-development-branch` when the work is ready for the user's integration choice. |
 
+## Technical documents
+
+Apply [Technical English](technical-english.md) to every design, implementation plan and technical report. Check short proposals before you show them in chat. Check each document again after corrections. Preserve the plan headings, task identifiers, test commands, exact outputs and required response fields. Give each worker the guide separately. The task helper can remove the worker instructions from the plan header.
+
 ## Discovery and approval
 
 1. Follow the opening decision in `brainstorming`, including its quick tasks, whole-change preview, opt-out and approved spike exceptions. Read existing context first. Preserve its first-message branches, one-question-at-a-time conversation, tradeoffs and approach selection. For interface work coordinate discovery with Rory's Design workflow so shared answers carry through.

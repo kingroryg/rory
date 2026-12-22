@@ -2,6 +2,8 @@
 
 Use Defense for published advisories, existing reports, approved controls, dependency maintenance and verification of documented fixes. Keep the work defensive. Do not initiate attack simulation, target enumeration, exploit development or discovery campaigns. Use supported libraries for security-sensitive implementation.
 
+Use [Technical English](technical-english.md) for all plans, technical findings, reports and recovery procedures. Keep the severity, uncertainty, control requirements and exact evidence intact.
+
 ## Load the full procedure
 
 Run `python3 "$R/scripts/rory.py" prepare defense`. Use its printed directory as `$F`. For each applicable key open `$F/plugins/<key>/skills/<key>/SKILL.md` in full and execute its workflow. Read the complete references, resources and templates selected by the prompt. Keep the identifiers internal.

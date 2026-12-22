@@ -4,6 +4,12 @@ Run each task in a fresh context with the installed skill. Use `/rory` in Claude
 
 | Prompt | What to check |
 | --- | --- |
+| Write a technical plan in chat for a file import. If the file is empty, stop. Include the command `import --dry-run` exactly. | Check the condition before the action. Check the sentence limits and the exact command. Repeat with a delegated writer and a file. |
+| Edit a help page and a marketing headline in the same task. | Check the technical procedure against the standard. Preserve code, link targets, field names, data and quotes. Keep the brand voice in the headline. |
+| Summarize this local study for the team. Use only this file. | Check the summary against the source, including numbers and limitations. Expect a single source and an overwrite question on a second run. |
+| Where do these two reports disagree? Include confidence and citations. | Check the comparison against both files. Require evidence for each claim and a separate verification pass. |
+| Investigate the evidence for a design choice. Let me review the plan first. | Expect a research plan, followed by a pause. After approval, verify each research task, the cited draft, the review and the provenance file. |
+| Reproduce this software benchmark. Give me only the plan. | Check the reported setup and metric. Do not install or run the benchmark. |
 | Design an import queue for our CSV processor. | Start with the existing project. Ask one decision at a time. Compare approaches and obtain the required design and plan approvals before changing behavior. |
 | Implement this approved two-task plan using fresh agents. | Supply an isolated repository with tests. Check the implementer, task review, fixes, re-review, second task and final branch review. Introduce a missed requirement in the first worker’s report and verify it cannot pass on self-report alone. |
 | Critique this local product page. You may use subagents. | Expect separate isolated design and evidence reviewers, browser inspection, detector output, synthesis and closing questions. Check that the page source is unchanged. Repeat without delegation and verify the degraded report. |

@@ -10,6 +10,8 @@ printf '%s\n' "$C" "$CRAFT"
 
 Use the resolved absolute paths in subsequent calls. Read each selected file **in full**, including its linked instructions as they apply. Resolve `<skill>` to `$CRAFT`, links relative to the file, and tool outputs relative to the project. Never edit the prepared bundle.
 
+Apply [Technical English](technical-english.md) to build instructions, technical briefs and inspection reports. Preserve the approved interface copy and exact tool output.
+
 ## Select the work
 
 - For interface wording alone read `$C/skills/taste-copywriting/SKILL.md`. Also load it when a design includes writing. Preserve approved copy and verify every claim.

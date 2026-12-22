@@ -17,7 +17,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "skills/rory"
 PACKAGES = SKILL / "packages"
 MANIFEST = json.loads((PACKAGES / "manifest.json").read_bytes())
-COUNTS = {"engineering": 15, "design": 2, "craft": 17, "marketing": 52, "editorial": 2, "defense": 4}
+COUNTS = {"engineering": 15, "design": 2, "craft": 17, "marketing": 52, "editorial": 2,
+          "defense": 4, "research": 12}
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(SKILL / "scripts"))
 import rory
@@ -50,12 +51,58 @@ class PackageTests(unittest.TestCase):
         self.assertEqual(list((ROOT / "skills").rglob("SKILL.md")), [SKILL / "SKILL.md"])
         main = (SKILL / "SKILL.md").read_text()
         self.assertTrue(main.startswith("---\nname: rory\n"))
-        self.assertNotRegex(main.lower(), r"superpowers|impeccable|taste-skill|no-ai-slop|humanizer|trailofbits")
+        self.assertNotRegex(main.lower(), r"superpowers|impeccable|taste-skill|no-ai-slop|humanizer|trailofbits|feynman")
         for n in COUNTS:
             file = "marketing" if n == "editorial" else n
             self.assertIn(f"workflows/{file}.md", main)
             self.assertIn(f"prepare {n}", route(file))
         self.assertIn("allow_implicit_invocation: true", (SKILL / "agents/openai.yaml").read_text())
+
+    def test_research_workflows(self):
+        workflow = route("research")
+        folder = self.load("research", "--host", "codex")
+        self.assertEqual(folder, self.load("research", "--host", "claude"))
+        names = "deepresearch lit review audit compare draft summarize replicate recipe autoresearch".split()
+        files = {f"prompts/{name}.md" for name in names}
+        roles = "researcher writer verifier reviewer".split()
+        files.update(f".feynman/agents/{name}.md" for name in roles)
+        files.add(".feynman/SYSTEM.md")
+        hashes = MANIFEST["research"]["instructions"]
+        self.assertEqual(set(hashes), files)
+        for name in files:
+            data = (folder / name).read_bytes()
+            self.assertEqual(sha256(data).hexdigest(), hashes[name]["sha256"])
+            self.assertEqual(sha1(b"blob %d\0" % len(data) + data).hexdigest(), hashes[name]["git_blob"])
+        for path in folder.glob("skills/*/SKILL.md"):
+            self.assertIn(path.parent.name, workflow)
+            for launch in re.findall(r"Run the `/([a-z]+)`", path.read_text()):
+                self.assertIn(f"prompts/{launch}.md", files)
+                self.assertRegex(workflow, rf"{re.escape(path.parent.name)}.*prompts/{launch}\.md")
+        for name in names:
+            self.assertIn(f"prompts/{name}.md", workflow)
+        self.assertIn("(technical-english.md)", workflow)
+        self.assertIn("spawn_agent", workflow)
+        self.assertIn("Claude Code", workflow)
+
+    def test_technical_english(self):
+        main = (SKILL / "SKILL.md").read_text()
+        guide = route("technical-english")
+        self.assertIn("Simplified Technical English", main.split("---")[1])
+        self.assertIn("(workflows/technical-english.md)", main)
+        self.assertIn("technical-english.md", main.split("## Coordinate specialists")[1])
+        self.assertIn("Simplified Technical English", main.split("## Combine and finish")[1])
+        for name in ("engineering", "design", "marketing", "defense"):
+            self.assertIn("(technical-english.md)", route(name))
+        self.assertIn("technical-english.md", route("marketing").split("## Editorial\n")[1])
+        for text in ("ASD-STE100", "20 words", "25 words", "six sentences", "dictionary",
+                     "scripts/ste.py\" procedure", "scripts/ste.py\" description"):
+            self.assertIn(text, guide)
+        for mode, count in (("procedure", 20), ("description", 25)):
+            for extra in (0, 1):
+                sentence = "Check " + "the " * (count - 2 + extra) + "file."
+                result = subprocess.run([sys.executable, str(SKILL / "scripts/ste.py"), mode],
+                                        input=sentence, capture_output=True, text=True, cwd=self.work)
+                self.assertEqual(result.returncode, extra, result.stderr + result.stdout)
 
     def test_exact_inputs(self):
         self.assertEqual(set(COUNTS), set(MANIFEST))

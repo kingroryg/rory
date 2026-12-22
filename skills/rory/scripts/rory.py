@@ -22,6 +22,7 @@ def digest_file(file):
 
 def entries(bundle):
     seen = set()
+    required = {**bundle["prompts"], **bundle.get("instructions", {})}
     for name, expected in bundle["archives"].items():
         if Path(name).name != name or not name.endswith(".zip"):
             raise ValueError("Invalid package name")
@@ -39,12 +40,12 @@ def entries(bundle):
                         raise ValueError(f"Unsafe or duplicate entry in {name}")
                     seen.add(path)
                     data = archive.read(item)
-                    if path.endswith("/SKILL.md"):
-                        prompt = bundle["prompts"].get(path, {})
+                    if path.endswith("/SKILL.md") or path in required:
+                        prompt = required.get(path, {})
                         if hashlib.sha256(data).hexdigest() != prompt.get("sha256"):
                             raise ValueError(f"Unexpected prompt in {name}")
                     yield Path(path), data, stat.S_IMODE(mode)
-    if not seen.issuperset(bundle["prompts"]):
+    if not seen.issuperset(required):
         raise ValueError("Missing workflow prompt")
 
 
@@ -103,7 +104,9 @@ def main():
     if args.command == "verify":
         for name, bundle in manifest.items():
             count = sum(1 for _ in entries(bundle))
-            print(f"{name}  {len(bundle['prompts'])} prompts  {count} files")
+            extra = len(bundle.get("instructions", {}))
+            detail = f"  {extra} supporting prompts" if extra else ""
+            print(f"{name}  {len(bundle['prompts'])} skill files{detail}  {count} files total")
     else:
         if args.workflow == "design" and not args.host:
             parser.error("Design needs --host codex or --host claude")

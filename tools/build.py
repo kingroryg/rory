@@ -24,6 +24,14 @@ SOURCES = {
     "defense": ("trailofbits/skills", "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
                 ("plugins/modern-python/", "plugins/modern-cpp/", "plugins/cvss-scoring/",
                  "plugins/devcontainer-setup/")),
+    "research": ("Companion-Inc/feynman", "2d2eaae488dd81e34aee34b1f8b5d2611f61722b",
+                 (".feynman/SYSTEM.md", ".feynman/agents/", "skills/alpha-research/",
+                  "skills/deep-research/", "skills/literature-review/", "skills/source-comparison/",
+                  "skills/eli5/", "skills/pdf-explore/", "skills/paper-writing/", "skills/research-review/",
+                  "skills/paper-code-audit/", "skills/replication/", "skills/ml-training-recipe/",
+                  "skills/autoresearch/", "prompts/deepresearch.md", "prompts/lit.md", "prompts/compare.md",
+                  "prompts/summarize.md", "prompts/draft.md", "prompts/review.md", "prompts/audit.md",
+                  "prompts/replicate.md", "prompts/recipe.md", "prompts/autoresearch.md")),
 }
 # Each additional checkout lives in its own subdirectory of the parent bundle.
 ADDITIONAL_SOURCES = {
@@ -88,6 +96,7 @@ def build(name, location, offline, output):
         inputs.append((prefix, location / f"{key}-sources", tree, selections))
         metadata[prefix] = {"repository": repo, "revision": rev}
     prompts = {}
+    instructions = {}
     parts = [name] + (["photographs"] if name == "craft" else [])
     archives = {}
     for part in parts:
@@ -100,6 +109,8 @@ def build(name, location, offline, output):
                         path = f"{prefix}/{path}"
                     if path.endswith("/SKILL.md"):
                         prompts[path] = {"git_blob": sha, "sha256": digest(data)}
+                    elif name == "research" and path.endswith(".md"):
+                        instructions[path] = {"git_blob": sha, "sha256": digest(data)}
                     info = ZipInfo(path)
                     info.create_system = 3
                     info.external_attr = int(mode, 8) << 16
@@ -110,6 +121,8 @@ def build(name, location, offline, output):
     result = metadata.pop("")
     if metadata:
         result["additional_sources"] = metadata
+    if instructions:
+        result["instructions"] = instructions
     return {**result, "archives": archives, "prompts": prompts}
 
 
@@ -118,7 +131,7 @@ def main():
     parser.add_argument("location", type=Path, help="Directory containing <workflow>-sources/ roots")
     parser.add_argument("--offline", action="store_true", help="Use saved gh api <workflow>-tree.json files")
     parser.add_argument("--check", action="store_true", help="Compare files and modes without writing packages")
-    parser.add_argument("--only", choices=SOURCES, help="Rebuild or check just one existing workflow")
+    parser.add_argument("--only", choices=SOURCES, help="Build or check just one workflow")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp)
@@ -126,11 +139,12 @@ def main():
         manifest = {n: build(n, args.location, args.offline, out) for n in names}
         if args.check or args.only:
             current = json.loads((PACKAGES / "manifest.json").read_bytes())
-            if current.keys() != SOURCES.keys():
+            available = current.keys() if args.check else current.keys() | manifest.keys()
+            if available != SOURCES.keys():
                 raise ValueError("Workflow list changed. Run a complete build.")
         if args.check:
             for n, item in manifest.items():
-                for key in ("repository", "revision", "additional_sources", "prompts"):
+                for key in ("repository", "revision", "additional_sources", "prompts", "instructions"):
                     if current[n].get(key) != item.get(key):
                         raise ValueError(f"{n} {key} changed")
                 if item["archives"].keys() != current[n]["archives"].keys():

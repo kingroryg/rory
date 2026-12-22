@@ -2,6 +2,8 @@
 
 Keep Design in the coordinating thread so it can interview the user and dispatch its own specialists. Use **Design** for the workflow and plain role names for progress, questions and reports. Translate even fixed engine notices and slash commands into Rory language, such as `/rory design doctor` on Claude Code or `$rory design doctor` on Codex. Preserve the decision, warning and timing. Keep technical identifiers internal.
 
+Use [Technical English](technical-english.md) for technical briefs, specifications, design system documentation and review reports. Give the Documentation worker the guide. Use the same guide if you write the document yourself. Check the text before you copy it to other files. Preserve the required headings, token values, YAML, schemas and report format.
+
 ## Load the host workflow
 
 From the user's project, with `R` set to Rory's absolute skill directory, run the matching block.

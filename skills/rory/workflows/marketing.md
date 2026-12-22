@@ -83,6 +83,8 @@ Run each selected module's checks on actual outputs. Use relevant cases in its `
 
 ## Editorial
 
+Use [Technical English](technical-english.md) for technical sections, including measurement plans, integration instructions and technical reports. Read both prompts below. For technical text, keep consistent terms and explicit subjects even if a style rule favors variation. Keep separate steps separate. Apply the brand voice to the other sections.
+
 Run `python3 "$R/scripts/rory.py" prepare editorial`. Use its printed directory as `$W`. For every Editorial task, including Marketing handoffs, **read these three files in full** before acting.
 
 - `$W/skills/no-ai-slop/SKILL.md` governs intake, detection and minimal edits.

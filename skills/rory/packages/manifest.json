@@ -448,5 +448,127 @@
         "sha256": "ef774b925eb1d1fc12e4f5ddc3f5ad925ecd795315827447228c70cc44c6170c"
       }
     }
+  },
+  "research": {
+    "repository": "Companion-Inc/feynman",
+    "revision": "2d2eaae488dd81e34aee34b1f8b5d2611f61722b",
+    "instructions": {
+      ".feynman/SYSTEM.md": {
+        "git_blob": "1f36e7798499cd69744553926f3eabbbcbd4366d",
+        "sha256": "82578b00d92f65a461471d0db25345d95b8217586af7e8cc326722bc258a5819"
+      },
+      ".feynman/agents/researcher.md": {
+        "git_blob": "79edb4c68a758a981334f02f37162d69dffc03a2",
+        "sha256": "a89b39813779ea0ac86bce0053cc68aafb36b18f2bf62687630a21dd61cb9df7"
+      },
+      ".feynman/agents/reviewer.md": {
+        "git_blob": "6f692fc3a45a78f787704ad262107b2708e0cb96",
+        "sha256": "11a995656a20250ccfec8312dae2564e54aa68716d1cac778701528324ba442a"
+      },
+      ".feynman/agents/verifier.md": {
+        "git_blob": "aa7d2ef4ea847928464023d9ce15b26e4a9a80b1",
+        "sha256": "4a00bf43a81a3b0c324c1776cf63cdf906814ab299d831a3c002e3f3fabf5077"
+      },
+      ".feynman/agents/writer.md": {
+        "git_blob": "bd8535cddde780cecdf4f9a306558f5df006b99a",
+        "sha256": "70254a3c19379188958a10c941d150fc7cdc0ac5d785b68e904371498ee4f037"
+      },
+      "prompts/audit.md": {
+        "git_blob": "4b9116f65b0b7ff31a66f3cb4dc3eb5ab055e47e",
+        "sha256": "4b43a5539316e3389a2a5fccd1edf5b7794f7081c0ce0844a14951c95b4b2ff7"
+      },
+      "prompts/autoresearch.md": {
+        "git_blob": "1b761e28522050f50dd78d84fea767b0c46dde93",
+        "sha256": "23a68576e9901dbf28e99e3bfb90194813336e29eea35707d3707415f7536bab"
+      },
+      "prompts/compare.md": {
+        "git_blob": "a6c8429914d403ba2ac12fd14f1e8356a987ead9",
+        "sha256": "8b7ae8120a3623542bde34d02be3232d9908bd74412001ca8a15945146320437"
+      },
+      "prompts/deepresearch.md": {
+        "git_blob": "aaabb67196263cacc9ef8dc6ae75903ced54bf31",
+        "sha256": "24934a9f824204a936adc333bc00d0c84a447a73552dfaf23603158567d60f47"
+      },
+      "prompts/draft.md": {
+        "git_blob": "eeddc1bfdd16277156dc637429fe075f5b8c41f3",
+        "sha256": "89770e70d49354ae50fcf49f95a2b6ab16c660970fbe322d1af47c8e93677959"
+      },
+      "prompts/lit.md": {
+        "git_blob": "93b6040f0df2dbd42f45d4cf728e132926b15cfb",
+        "sha256": "591aefb00b99df1b241758a530f84a78086ea37fd7a87a8a9b0d0e47567f2331"
+      },
+      "prompts/recipe.md": {
+        "git_blob": "a256c2045ff0a58f2f84ff8e604a9aa439e4d96f",
+        "sha256": "bb3970971c892d094bfdfc43361489dce6d1f9a95926f0d94f6ec8452fe8a2a4"
+      },
+      "prompts/replicate.md": {
+        "git_blob": "4699a8353f81e6b59b11cc3361688d3edb5389cd",
+        "sha256": "97735a2a12d8062fdef0122533d27ffc239ecc0b8d26c473e51c111df0193d8e"
+      },
+      "prompts/review.md": {
+        "git_blob": "be49623d4ccd78634c95e464bf6e3d9328c99215",
+        "sha256": "8533df183509a4578392ad0f86c366b40514b95785c45eb20a194a87b114c65c"
+      },
+      "prompts/summarize.md": {
+        "git_blob": "6702ddd66e9adb73c3e5e16c87623b7af65f72b1",
+        "sha256": "936a7562717e03de1d68ec68c671b20376571b3dd7efaa844709322c6e83309b"
+      }
+    },
+    "archives": {
+      "research.zip": {
+        "sha256": "0029917c9e9e10814b9cb464fbd454062ae455fdf635db629503efc521e1179e",
+        "files": 28
+      }
+    },
+    "prompts": {
+      "skills/alpha-research/SKILL.md": {
+        "git_blob": "841873f314adec0d134a3ef9d260a95261e199d9",
+        "sha256": "b1b386dd1ee1dad159d2c7ab6d298f9d1bff962c1f54a4f831f376332a1c359a"
+      },
+      "skills/autoresearch/SKILL.md": {
+        "git_blob": "4cd8afc1582a982964e8228cea81a76b6ed369aa",
+        "sha256": "5b9bb3bb7f37ee4fa94d9f077818ecf7f84f8c97ecbf92aabca606267c9bcccf"
+      },
+      "skills/deep-research/SKILL.md": {
+        "git_blob": "cb04f90287d424727599fa5b8a61cdf6e86b59bd",
+        "sha256": "23186e93b91124936b402349a236af45b3aabcf70828e30d9177b32c2cc6d57a"
+      },
+      "skills/eli5/SKILL.md": {
+        "git_blob": "63442e445639fbb0e51f2d97a6fd821b95e84dcd",
+        "sha256": "cb5fcdde93ec83443e4601c0d5a9a2355c1b30ad1baf35e9605448fa6bed8918"
+      },
+      "skills/literature-review/SKILL.md": {
+        "git_blob": "4e28036c71a1af5f014e30c4592ac2beb6defc1e",
+        "sha256": "9e958e9000ef5f8c1f16387538e149ef2994d32620c379acf27e3c7467b9748e"
+      },
+      "skills/ml-training-recipe/SKILL.md": {
+        "git_blob": "35188c07fbd625886c9387d29f06b03abdf6a8af",
+        "sha256": "6fd96341ceb8676a9f5fc0219295be742bad0658f1fe0e693f02265aa8696f3c"
+      },
+      "skills/paper-code-audit/SKILL.md": {
+        "git_blob": "b40478eb2b193d22b961de3f698126586e19328a",
+        "sha256": "3b64a35487375e24f6472562a9caf6274a09fd181dbc9f3eaf67bf67a33dff78"
+      },
+      "skills/paper-writing/SKILL.md": {
+        "git_blob": "eb70da7b0c37f24e3784aed7fb002bd97ed9ff13",
+        "sha256": "21f3a395441563bdf6acdd2944f05fed344e732f73d2bea292d196de355f5623"
+      },
+      "skills/pdf-explore/SKILL.md": {
+        "git_blob": "6ef2dcce6928976f71fed4bd8f3c95987562511d",
+        "sha256": "f4cd06493e362883820b5af7994e9f5e96cb2cec375138d7c72a7a2fd5e52a0e"
+      },
+      "skills/replication/SKILL.md": {
+        "git_blob": "9df85b1d81bb7653d14ba8ef2c8c44fd2ef18640",
+        "sha256": "a27460b7d6503c54d60f2e8940bf86bc357134469684153609f1b0b339ab41f4"
+      },
+      "skills/research-review/SKILL.md": {
+        "git_blob": "39c1a51f8ff48a92d8b31437462092a8d7a4cf78",
+        "sha256": "0d816c8ba856052bbafc8d908ec62aa3d55f86c6f517d26e2ddf3f006b6b5cbc"
+      },
+      "skills/source-comparison/SKILL.md": {
+        "git_blob": "8b699ecbd1cb895caf25e97c3c9ed5e188c52adb",
+        "sha256": "9f1027bd6f3cf957fe5195fec6bc78c68a23a910700c86230efdf6c111c15a99"
+      }
+    }
   }
 }

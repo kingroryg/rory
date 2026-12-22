@@ -1,6 +1,6 @@
 interface:
   display_name: "Rory"
-  short_description: "Coordinate engineering, design, marketing, writing and defense"
+  short_description: "Research, plan, design, build, write and verify product work"
   default_prompt: "Use $rory to own this request, run the relevant workflows, coordinate specialists, and verify the result."
 
 policy:
