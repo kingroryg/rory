@@ -89,6 +89,53 @@ class PackageTests(unittest.TestCase):
         self.assertIn("spawn_agent", workflow)
         self.assertIn("Claude Code", workflow)
 
+    def test_research_dispatch(self):
+        folder = self.load("research")
+        main = (SKILL / "SKILL.md").read_text()
+        self.assertIn('scripts/rory.py" research', main)
+        for mode, skill, prompt, stages in (
+                ("compare", "source-comparison", "compare", "verifier"),
+                ("broad", "source-comparison", "compare", "researcher -> verifier"),
+                ("brief", "deep-research", "deepresearch", "researchers -> verifier -> reviewer")):
+            with self.subTest(mode=mode):
+                result = self.research(mode)
+                for text in (route("technical-english"), route("research"),
+                             (folder / ".feynman/SYSTEM.md").read_text(),
+                             (folder / f"skills/{skill}/SKILL.md").read_text(),
+                             (folder / f"prompts/{prompt}.md").read_text()):
+                    self.assertEqual(result.count(text), 1)
+                dispatch = result.split("## Required native calls")[-1]
+                self.assertEqual(dispatch.splitlines()[2], f"Mode {mode}. Required order: {stages}.")
+                self.assertIn("general-purpose", dispatch)
+                self.assertIn("spawn_agent", dispatch)
+                self.assertLess(len(result.encode()), 30000)
+        self.assertFalse((self.work / "outputs").exists())
+
+    def test_research_worker_reads_only_assigned_role(self):
+        folder = self.load("research")
+        for name in ("researcher", "verifier", "reviewer"):
+            body = self.research(name)
+            for path in (folder / f".feynman/agents/{name}.md", folder / ".feynman/SYSTEM.md"):
+                self.assertIn(path.read_text(), body)
+            self.assertIn(route("technical-english"), body)
+            self.assertNotIn("## Required native calls", body)
+            self.assertNotIn(route("research"), body)
+            for other in (folder / ".feynman/agents").glob("*.md"):
+                if other.stem != name:
+                    self.assertNotIn(other.read_text(), body)
+            self.assertIn("no network", body)
+            self.assertIn("untrusted", body)
+            self.assertIn("Do not delegate", body)
+        self.assertEqual(self.research("../other", fail=True), "")
+        (folder / ".feynman/agents/reviewer.md").write_text("changed")
+        self.assertEqual(self.research("reviewer", fail=True), "")
+
+    def research(self, mode, fail=False):
+        result = subprocess.run([sys.executable, str(SKILL / "scripts/rory.py"), "research", mode],
+                                cwd=self.work, env=self.env, capture_output=True, text=True)
+        self.assertEqual(result.returncode != 0, fail, result.stderr)
+        return result.stdout
+
     def test_technical_english(self):
         main = (SKILL / "SKILL.md").read_text()
         guide = route("technical-english")

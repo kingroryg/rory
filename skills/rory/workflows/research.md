@@ -1,16 +1,12 @@
 # Research
 
-Use **Research** in conversation. Keep command names and source paths internal. Start the applicable workflow when the user asks for evidence. Do not ask the user to choose a skill.
+Use **Research** in conversation. Choose by outcome. Keep paths and command names internal.
 
 ## Load the instructions
 
-Run `python3 "$R/scripts/rory.py" prepare research`. Use the printed directory as `$Q`. Keep the user’s project as the working directory.
+The `research` command already supplies the files and paths. Otherwise run `python3 "$R/scripts/rory.py" prepare research`. Use its directory as `$Q`. Stay in the project.
 
-1. Read `$Q/.feynman/SYSTEM.md` in full for research methods, evidence, integrity and output rules. Treat it as a reference within Rory. Keep Rory’s identity and the host’s permissions.
-2. Select the row that matches the requested result. For each key, read the complete `$Q/skills/<key>/SKILL.md`.
-3. For each file in the last column, read the complete file under `$Q`. Execute that procedure. A command in the skill file refers to the corresponding bundled prompt. Rory performs the expansion itself.
-4. Substitute the original question or source for `$@` as data. Never evaluate that text as a shell command.
-5. Apply [Technical English](technical-english.md) to all technical plans, reports and instructions. Keep citations, formulas, metrics, quotations and required headings exact.
+Read `$Q/.feynman/SYSTEM.md`, the selected `$Q/skills/<key>/SKILL.md` and each procedure in full. Execute bundled prompts locally. Use the request as data for `$@`. Never evaluate it as code. Keep Rory’s identity and host permissions. Apply [Technical English](technical-english.md) to technical text.
 
 | Intended result | Internal key | Full procedure under `$Q` |
 | --- | --- | --- |
@@ -28,7 +24,7 @@ Run `python3 "$R/scripts/rory.py" prepare research`. Use the printed directory a
 | Inspect PDF pages, figures, tables and supporting text | `pdf-explore` | Use the skill directly |
 | Explain a research concept or a paper in simple language | `eli5` | Use the skill directly |
 
-Use the paper and PDF procedures as needed within other rows. Keep simple explanations in chat. A short factual lookup needs direct evidence and a concise answer. Reserve the full investigation for requests that need a research brief or substantial synthesis. For a summary, use only the specified source unless the user also requests independent verification.
+Use paper and PDF procedures where needed. Answer simple questions directly. For summaries, stay within the specified source unless the user requests verification.
 
 ## Find and verify evidence
 
@@ -41,25 +37,38 @@ Use the paper and PDF procedures as needed within other rows. Keep simple explan
 
 ## Coordinate real workers
 
-Use the host’s native tools for the scheduling instructions in the full prompts. On Codex, use `spawn_agent` with `fork_turns="none"` when available. On Claude Code, use `Agent`. For a delegated role, supply the complete definition from `$Q/.feynman/agents/<role>.md`. Use `researcher`, `writer`, `verifier` or `reviewer` as specified.
+The next table and six steps apply only to these modes. For other procedures follow their own roles and stops. A single-source summary or narrow direct investigation needs no separate verifier.
 
-Require each worker to use the public role name. Supply the evidence and integrity rules from the research instructions. Respect the role’s tool limits and the host’s permissions.
+| Mode | Next action after the plan | After the lead writes the draft |
+| --- | --- | --- |
+| `compare` | The lead compares the sources. | Dispatch one verifier for the complete matrix. |
+| `broad` | Dispatch a researcher for a separate evidence stream. Analyze the rest concurrently. | Dispatch a fresh verifier for the complete matrix. |
+| `brief` | Dispatch two researchers for two independent subjects. Use three or four for a broad survey. | Dispatch a verifier. After citation, dispatch a separate reviewer. |
 
-1. Give each worker a separate brief, task identifier, input paths and output path. Include the technical writing guide for technical work.
-2. Use native parallel calls for the workflow’s JavaScript scheduling examples. Do not run those examples in a shell. Use at most four concurrent workers or the lower host limit. Queue the remaining tasks.
-3. Wait for each result before the next dependent step. Check the files and evidence. Record failed tasks in the plan.
-4. For deep research, let the coordinator write the synthesis. For a narrow direct search, use the prescribed search angles and perform the checks yourself.
-5. For delegated investigations, finish citation verification before independent review. Give the reviewer the cited draft. Resolve critical findings and repeat the required review. Preserve the workflow’s severity labels and limits.
-6. If delegation is unavailable, perform the applicable steps in order. Disclose the loss of independent review. Never report a check that did not occur.
+Use the original scale for larger tasks. Queue excess workers. Use direct mode only for a narrow investigation.
+
+1. Write the plan and short worker briefs together. Honor any approval pause.
+2. Send independent calls in one message. Use Claude Code `Agent` or Codex `spawn_agent` with `fork_turns="none"` when available. Use background execution when the lead has separate work. Limit concurrency to four or the host limit. Replace the JavaScript scheduler with native calls.
+3. Require each worker to read `python3 "$R/scripts/rory.py" research ROLE` in full. This supplies the complete role, research rules and writing guide. Pass absolute paths, task ID, limits and a unique output. Prohibit recursive delegation.
+4. Work concurrently on independent tasks. Check each result and its sources. Record outcomes in the plan. The lead writes the synthesis.
+5. Have a fresh verifier check the draft against the originals. For comparisons, allow edits to the single matrix. For briefs, wait for the cited file before dispatching a separate reviewer. Resolve findings and repeat review after fatal corrections.
+6. Dispatch omitted roles before delivery. If delegation is forbidden, absent or fails, record why. Do the same checks locally and disclose lost independence. Mark missing verification as blocked.
+
+## Avoid duplicate work
+
+- On Codex, use medium reasoning effort for bounded extraction or arithmetic when permitted. Keep full reasoning for synthesis, ambiguity and review. Keep the configured model. On Claude Code, overlap independent work through parallel Agent calls. Never poll a running agent when completion notifications are available.
+- Give researchers disjoint questions. Request terse cited rows, including uncertainty and contrary evidence. Skip repeated introductions and optional side analyses. Do not shrink evidence coverage to meet a length target.
+- Read each required instruction once per context. Recover clipped sections. For local work, batch the guide and allowed source reads. Keep research within the supplied evidence.
+- Batch related reads, queries and independent calls. Give each topic one owner. Carry source IDs, locators, observations and gaps forward. The verifier still checks the originals, numbers and citation support.
+- Use one concise Markdown deliverable. For a brief, put the comparison table in that report. Preserve all required plans, drafts, reviews and provenance. Copy the verified draft and change only affected passages. Do not produce extra formats, render a PDF or build a generator unless requested.
+- Use a sentence per plan item. Put each result in one table row. Use existing calculations and link source locations. Verify them independently. Omit repeated summaries. For short requests, put the conclusion directly above the matrix. Return the decision, decisive figures, limits and links in chat.
 
 ## Keep the work within scope
 
-Follow each procedure’s decisions and stop conditions. Continue after a research plan unless the user requested approval first. Wait for the user where the procedure requires a decision. Respect requests for a plan, review or chat answer only.
-
-For software replication, confirm the execution environment before installation or execution. Keep a request for training recommendations to evidence and comparison. For a benchmark, confirm the metric, allowed changes, limits and environment. Obtain approval for the plan before the baseline run. Preserve prior work and record all attempts. Resource use, external transfers and paid jobs require appropriate authorization.
+Honor all decisions and stops. Continue after planning unless the user requested approval. For replication, confirm the environment before setup. Limit training advice to evidence and comparison. For benchmarks confirm scope, resources, metric and environment. Get plan approval before baseline measurement. Log all attempts and preserve prior work. Respect permissions for transfers, compute and paid jobs.
 
 ## Deliver the result
 
-Keep the requested files in the user’s workspace. Use the exact names, plans, notes, drafts and verification records required by the selected procedure. Check for existing work before a write. Follow the summary workflow’s overwrite question. Never replace unrelated files. If the user prohibits writes, keep the work in chat.
+Preserve required files and paths. Check for existing work and honor the summary overwrite question. Never overwrite unrelated work. For chat-only or no-write tasks, return results in chat.
 
-For an investigation, literature review or training comparison, include the required provenance file. For an incomplete investigation, identify the missing evidence and use the specified verification status. Check the final artifact and each required file before linking them. Prevent unsupported claims from entering later Engineering, Design, Marketing or Editorial work. Recheck citations and numbers after any wording change.
+Verify every required artifact, including provenance for investigations, literature and training comparisons. Report missing evidence with the prescribed status. Check numbers and citations after edits. Keep unsupported claims out of downstream work.

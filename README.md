@@ -47,7 +47,18 @@ Rory selects Research from the question. You do not need a second command.
 - “Summarize this PDF.” Rory uses the specified source. It checks the relevant pages and identifies gaps.
 - “Investigate the options for our search index.” Rory prepares a plan and a report. It records the sources and the checks in a separate file.
 
-For a large investigation, Rory can assign different sources to independent researchers. The coordinator writes the report. A verifier checks the citations before a reviewer checks the report.
+Rory chooses the amount of research from the decision and the evidence. A request for a short answer can still require several checks.
+
+| Request | Work that Rory assigns |
+| --- | --- |
+| One fact | The lead checks a primary source and replies directly. |
+| Small comparison | The lead prepares the matrix. A separate verifier checks it against the sources. |
+| Broad comparison | A researcher handles one part while the lead handles another. A fresh verifier checks the matrix. |
+| Brief with independent questions | Researchers work in parallel. The lead writes the draft. A verifier checks each claim and citation. A separate reviewer then examines the cited draft. |
+
+Claude Code uses `Agent` or the legacy `Task` tool. Codex uses `spawn_agent`. No extra command is necessary. The host controls whether workers can run. If a required call fails, Rory reports the gap and performs the checks it can. A local-only request applies to every worker.
+
+The loader reads the complete selected workflow in one operation. Rory keeps the evidence, citations and required review records. It uses Markdown unless you request another format. Independent checks can take longer than a direct answer.
 
 Research uses the tools that the host provides. The workflow does not require a second application. Some sources require network access or an account. Rory records missing evidence. It requests the execution environment before it runs a software replication.
 
