@@ -27,6 +27,7 @@ MARKETING_ORIGINALS = {
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(SKILL / "scripts"))
 import rory
+from codex_briefs import check_handoffs
 
 
 def route(name):
@@ -139,6 +140,83 @@ class PackageTests(unittest.TestCase):
                                 cwd=self.work, env=self.env, capture_output=True, text=True)
         self.assertEqual(result.returncode != 0, fail, result.stderr)
         return result.stdout
+
+    def brief(self, *args, fail=False):
+        result = subprocess.run([sys.executable, str(SKILL / "scripts/brief.py"), *args],
+                                cwd=self.work, env=self.env, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 1 if fail else 0, result.stderr)
+        return result.stderr if fail else result.stdout
+
+    def test_brief_plan_has_separate_assignments_and_no_early_outputs(self):
+        self.brief("plan", "date-choice", "Ship now?", "Local only", "Quality", "Capacity")
+        out = self.work / "outputs"
+        self.assertEqual(list((out / ".drafts").iterdir()), [])
+        self.assertEqual(list(out.glob("*.md")), [])
+        for n, task in enumerate(["Quality", "Capacity"], 1):
+            note = (out / f".plans/date-choice-T{n}.md").read_text()
+            for item in (task, "Local only", f"date-choice-research-{n}.md", f"{n}01"):
+                self.assertIn(item, note)
+        self.brief("plan", "date-choice", "Changed?", "Web", "A", "B", fail=True)
+        self.assertIn("Ship now?", (out / ".plans/date-choice.md").read_text())
+
+    def test_brief_agent_messages_and_followups(self):
+        # A note to the active verifier and two extra research assignments.
+        self.assertEqual(check_handoffs("++--+~-+-", 4), 2)
+        self.assertEqual(check_handoffs("++--~~--+-+-", 4), 2)
+        for sequence in ("++--+~", "+++---+-+", "++--~~-+-+-", "++--++--", "++--+-+-~"):
+            with self.subTest(sequence=sequence), self.assertRaises(SystemExit):
+                check_handoffs(sequence, sequence.count("+"))
+
+    def test_brief_merges_only_cited_sources_without_changing_notes(self):
+        self.brief("plan", "trade", "Ship?", "Primary", "A", "B")
+        drafts = self.work / "outputs/.drafts"
+        ref = "[Vendor](https://example.org/spec)"
+        a = f"## Sources\n101. {ref}\n102. [Other](https://example.org/unreferenced)\n"
+        (drafts / "trade-research-1.md").write_text(a)
+        (drafts / "trade-research-2.md").write_text(
+            "## Sources\n201. [Appendix](https://example.org/spec)\n202. [Cost](../files/cost.md#L3)\n")
+        literal = "Compare `values[101]` and `[1, 2]`."
+        (drafts / "trade-body.md").write_text(f"{literal} Test [S202, S101]. Also [S201].\n")
+        self.brief("draft", "trade")
+        self.assertEqual((drafts / "trade-draft.md").read_text().strip(),
+                         f"{literal} Test [1, 2]. Also [2].\n\n## Sources\n\n"
+                         "1. [Cost](../files/cost.md#L3)\n2. [Vendor • Appendix](https://example.org/spec)")
+        self.assertEqual((drafts / "trade-research-1.md").read_text(), a)
+        self.assertFalse((drafts / "trade-cited.md").exists())
+        self.brief("draft", "trade", fail=True)
+
+    def test_brief_rejects_missing_evidence_and_bad_paths(self):
+        self.brief("plan", "../out", "Ship?", "Primary", "A", "B", fail=True)
+        self.brief("plan", "trade", "Ship?", "Primary", "A", "B")
+        drafts = self.work / "outputs/.drafts"
+        (drafts / "trade-body.md").write_text("Test [S101, S202].\n")
+        for n in (1, 2):
+            (drafts / f"trade-research-{n}.md").write_text(f"## Sources\n{n}01. [File](../a.md)\n")
+        self.assertIn("202", self.brief("draft", "trade", fail=True))
+        self.assertFalse((drafts / "trade-draft.md").exists())
+        if os.name != "nt":
+            (drafts / "trade-research-2.md").unlink()
+            (drafts / "trade-research-2.md").symlink_to(drafts / "trade-body.md")
+            self.assertIn("link", self.brief("draft", "trade", fail=True))
+
+    def test_brief_finish_requires_review_and_uses_corrected_candidate(self):
+        self.brief("plan", "trade", "Ship?", "Primary", "A", "B")
+        out = self.work / "outputs"
+        drafts = out / ".drafts"
+        for stage in ("research-1", "research-2", "draft", "cited"):
+            (drafts / f"trade-{stage}.md").write_text("Original")
+        cmd = ("finish", "trade", "PASS WITH NOTES", "none", "One date remains unknown.")
+        self.assertIn("verification", self.brief(*cmd, fail=True))
+        self.assertFalse((out / "trade.md").exists())
+        (drafts / "trade-verification.md").write_text("One open item.")
+        (drafts / "trade-revised.md").write_text("Amended [1].\n\n## Sources\n1. Source\n")
+        self.brief(*cmd, "--rounds", "2")
+        self.assertEqual((out / "trade.md").read_bytes(), (drafts / "trade-revised.md").read_bytes())
+        proof = (out / "trade.provenance.md").read_text()
+        for key in ("PASS WITH NOTES", "One date remains unknown.", "trade-research-1.md",
+                    "trade-verification.md", "**Rounds:** 2", "**Sources rejected:** none"):
+            self.assertIn(key, proof)
+        self.brief(*cmd, fail=True)
 
     def test_technical_english(self):
         main = (SKILL / "SKILL.md").read_text()

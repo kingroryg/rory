@@ -60,6 +60,8 @@ Claude Code uses `Agent` or the legacy `Task` tool. Codex uses `spawn_agent`. No
 
 The loader reads the complete selected workflow in one operation. Rory keeps the evidence, citations and required review records. It uses Markdown unless you request another format. Independent checks can take longer than a direct answer.
 
+For decision briefs, Codex gives each researcher a separate question and a range of source numbers. The lead writes the brief once. A local script numbers the citations and makes the source list. A verifier checks each claim against the original sources. A separate reviewer then examines the cited draft. After review, the script copies the final brief and records the results that the lead supplies.
+
 Research uses the tools that the host provides. The workflow does not require a second application. Some sources require network access or an account. Rory records missing evidence. It requests the execution environment before it runs a software replication.
 
 ## Technical writing
@@ -104,6 +106,19 @@ python3 tests/hosts.py  # optional, with both CLIs installed
 ```
 
 The host check uses discovery only. The [practice tasks](tests/scenarios.md) exercise behavior in fresh sessions.
+
+### Live Codex tests
+
+These optional tests use your configured model and can incur charges. Each test prints the path to its temporary project and event log.
+
+```sh
+python3 tests/codex_briefs.py board
+python3 tests/codex_briefs.py web
+```
+
+The board test supplies six local files and allows 300 seconds. The web test requires current primary sources and allows 460 seconds. Each limit includes startup, research, verification, review and the final reply. These limits apply only to the tests.
+
+The tests check agent events, required files and the reported verification status. Read the briefs and review notes to assess accuracy.
 
 ### Compare a package with its sources
 

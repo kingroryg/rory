@@ -119,6 +119,17 @@ Use a compact evidence table. Include the facts, calculations, citations, confid
 For verification, check every claim and source, then edit a copy instead of retyping the draft.
 Keep each required section. Aim for 150–250 words of notes per assignment. Expand to cover missing evidence.
 Return the path, key findings and limits without repeating the file. No extra analysis or formatting."""
+        if mode in ("reviewer", "verifier"):
+            action += """
+For a decision brief made with brief.py, resolve local source links from outputs/.
+Read all local inputs together. Batch independent web checks."""
+        if mode == "reviewer":
+            action += """
+For a decision brief, use the evidence audit format. Check each material claim, calculation and inference.
+Read the cited brief and notes together. Challenge the decision, the strongest alternative and the limits.
+Keep every required heading. Write one line per finding and quote only the relevant words.
+Report all defects, including their severity and exact fixes. Omit a duplicate evidence table.
+Write the review, check the file and return its path and verdict promptly."""
     else:
         skill, procedure, stages = RESEARCH[mode]
         paths.extend([q / f"skills/{skill}/SKILL.md", q / f"prompts/{procedure}.md",
@@ -134,6 +145,10 @@ Give each role the task, source limits and output. Keep handoffs to a few lines.
 Plan now. Respect plan approval and source limits. Launch assigned researchers in the same turn.
 Verify the draft with a fresh agent. Wait for its cited result before any review.
 Check actual tool results against the order above before delivery. Report any missing stage and why."""
+        if mode == "brief":
+            action += """
+Codex: follow SKILL.md "Codex decision briefs". Use brief.py plan now, draft with [S101] IDs and finish after review.
+Delegate discovery. Send source checks to the verifier. The lead resolves only gaps that can change the decision."""
     parts = [f"R = {root}\nQ = {q}\nRead once. All selected files follow in full."]
     for p in paths:
         parts.append(f"--- {p.relative_to(q if q in p.parents else root)} ---\n{p.read_text(encoding='utf-8')}")

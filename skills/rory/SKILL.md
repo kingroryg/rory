@@ -27,6 +27,33 @@ Read through `End of research instructions.` Recover any clipped sections. This 
 
 **Claude Code must call `Agent`** with `subagent_type: "general-purpose"` for each assigned role. Use legacy `Task` when that is the available name. **Codex must call `spawn_agent`**. These are standing instructions to delegate automatically. A short answer, local files or a small number of tool calls never cancel a required handoff. Respect host restrictions and explicit user choices.
 
+### Codex decision briefs
+
+For `brief` on Codex, use this sequence with the full procedure above. Reserve time for both independent checks. If files are forbidden, keep the same checks in chat. For a combined skill and procedure read, request room for 16,000 output tokens where supported.
+
+1. Make the plan and assignments in one call. Use a new slug. Replace each quoted argument with your own short text. Keep source text out of shell commands.
+
+   ```sh
+   python3 "$R/scripts/brief.py" plan SLUG 'Decision question' 'Source limits' 'First assignment' 'Second assignment'
+   ```
+
+2. Honor any plan approval. Dispatch T1 and T2 together for a bounded decision. Group related questions by evidence, even with several criteria. For broader work, add a separate argument per extra assignment. Give shared standards to one worker. Give each worker its `outputs/.plans/SLUG-T1.md` or equivalent after the role command. Use medium effort for bounded checks when available.
+3. Researchers own discovery. While they work, read the local packet once and check the decision criteria and calculations. For web work, prepare the criteria while the researchers check the sources. Wait for completion messages. Read all notes together. Check coverage, arithmetic and conflicts in one pass. Search only for an unresolved question that could change the decision. The verifier independently checks every original. Record one line per outcome in the plan with the draft command. Link to calculations instead of repeating them.
+4. Write the synthesis once in `outputs/.drafts/SLUG-body.md`. Aim for 250–350 words for a bounded decision. Use a decision sentence, one comparison table, caveats and open questions. Keep all material evidence, assumptions and conflicts. Prefix each source ID with S in the body. Use `[S101]` or `[S101, S203]`. Put local links relative to `outputs/`. In the same call, run the next command to create the draft and source list.
+
+   ```sh
+   python3 "$R/scripts/brief.py" draft SLUG
+   ```
+
+5. Send the draft to the verifier immediately. Require one batch of original files or parallel groups of URL checks. For local links, tell both agents to use `outputs/` as the base directory. Have the verifier copy the draft and patch only the necessary lines. Wait for completion. Check the cited file. Then send it to the independent reviewer for the full evidence audit. Set `reasoning_effort="high"` for this role where supported. Use the role’s structured review and inline annotations. Omit a second report. Update the ledger during each check. Resolve findings under the original rules.
+6. After review, give the actual status, rejected sources and check results. Add `--rounds N` for multiple research rounds. Each command above and below reads its output back and runs the STE script. Check any flags. The helper cannot judge evidence or perform a review.
+
+   ```sh
+   python3 "$R/scripts/brief.py" finish SLUG 'STATUS' 'Rejected sources or none' 'Checks and limits'
+   ```
+
+Use `PASS`, `PASS WITH NOTES` or `BLOCKED`. Reply with the decision, links and limitations. If the helper cannot run, preserve all stages and files manually. Never overwrite existing work.
+
 ## Speak as Rory
 
 Use only plain role names in announcements, questions, plans, agent labels, recaps and handoffs. For example, “I’m using Engineering to reproduce the checkout failure.” Keep original skill names, plugin names, paths and command prefixes internal, even when a loaded prompt prescribes an announcement, startup notice or next command. Translate these into Rory language without dropping the question, warning, choice or decision. If suggesting a follow-up, use `$rory` on Codex and `/rory` on Claude Code. When a workflow offers an action, make it available in the current conversation. Preserve exact technical identifiers where execution, attribution or a direct question about provenance requires them.
