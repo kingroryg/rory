@@ -1,52 +1,58 @@
 # Rory
 
-One product chief of staff for **Claude Code** and **Codex**.
+One chief of staff for Claude Code and Codex. Ask for the outcome once. Rory chooses the workflows, asks the questions they need, coordinates specialists and checks the result.
 
-> /rory We’re launching Friday. Fix signup, make the errors useful, and draft an email based on what actually works.
+> /rory Build a pricing page for our new team plan. Help me decide the offer first, write the page and check the checkout flow on mobile.
 
-Rory reproduces the failure, writes a regression test and fixes the cause. It checks that someone can retry without losing their entries. Then it writes the email from the verified result. The draft stays unsent.
-
-Ask for a two-word button label and you get a two-word button label.
+Rory starts with the buyer, terms and evidence. It carries those answers into the design interview, shows directions for approval and plans the implementation. The build gets code review and a separate visual review. You can also ask for a single edit, a critique or a plan.
 
 ## Install
 
-Install [Rory from skills.sh](https://skills.sh/kingroryg/rory/rory) for both agents.
+Install [Rory from skills.sh](https://skills.sh/kingroryg/rory/rory) for both hosts.
 
 ```sh
 npx skills add kingroryg/rory --skill rory -g -a codex claude-code
 ```
 
-Use just one agent name after `-a` for a single host. Replace `-g` with `--project` for a project install. Start a new session if needed.
+Start a fresh session. One skill supplies both entry points.
 
-| Host | Try it |
+| Host | Native invocation |
 | --- | --- |
-| [Claude Code](https://code.claude.com/docs/en/skills) | `/rory Make this pricing page easier to compare. Keep the prices. Check it on a phone.` |
-| [Codex](https://developers.openai.com/codex/skills/) | `$rory We have 90 minutes. Prioritize the release blockers and fix the first one.` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `/rory Redesign the checkout. Ask me about the flow before building.` |
+| [Codex](https://developers.openai.com/codex/skills/) | `$rory Redesign the checkout. Ask me about the flow before building.` |
 
-Natural-language activation depends on the host. Using the explicit name gets you Rory directly.
+Codex CLI uses the dollar prefix for skills. You can also select Rory in `/skills`. Hosts that pass plain text to the model can match “/rory” or a natural-language request. Implicit selection depends on the host.
 
-## How it works
+## What runs
 
-The full working process lives in [one SKILL.md](skills/rory/SKILL.md). Rory can work from that file alone. It combines the relevant steps automatically, without asking you to select another skill.
+[The coordinator](skills/rory/SKILL.md) opens the applicable routing instructions. Those load the **complete original prompts** and their tools from this installation. Install the whole skill directory. You never need to invoke the internal workflows separately.
 
-- **Decide and delegate.** Reconcile the brief with current evidence. Separate independent tasks, assign ownership and check the combined result.
-- **Build and debug.** Trace the cause, watch a regression test fail, implement the smallest fix, review the diff and rerun checks.
-- **Design.** Choose the visual hierarchy for the task. Check real content, interaction, accessibility and responsive layouts.
-- **Write and launch.** Find the buyer's reason to switch. Keep the author's voice. Shape the offer, choose channels and measure what changed.
-- **Protect the product.** Check published advisories, permissions, fixes and rollout evidence. Security work focuses on prevention and remediation.
+| Workflow | What it handles |
+| --- | --- |
+| [Engineering](skills/rory/workflows/engineering.md) | Discovery one question at a time, alternatives, approvals, planning, test-first changes and debugging. The per-task path dispatches a fresh implementer and reviewer, follows fix and re-review rounds and ends with branch review. |
+| [Design](skills/rory/workflows/design.md) | Product interviews, visual choices, approved comps, assets, motion and finish. Each host has its own prompt and five role definitions. Web critiques use independent design and evidence assessments when allowed. |
+| [Visual craft](skills/rory/workflows/craft.md) | Typography, imagery, illustration, composition, copy, browser inspection and repeated polish. |
+| [Marketing and Editorial](skills/rory/workflows/marketing.md) | Positioning, research, campaigns, conversion, measurement and writing. Includes interviews, simulated advisory panels, copy review and a final voice pass. |
+| [Defense](skills/rory/workflows/defense.md) | Advisory assessment, severity scoring, project hardening, controls and evidence for reported fixes. Offensive workflows and exploit archives are excluded. |
 
-Rory uses the project rules and delegation tools available in each host. It can assign independent work to subagents and integrate the results. On a host without delegation it completes the steps itself.
+### Requirements and behavior
 
-The optional [handbook](skills/rory/HANDBOOK.md) keeps detailed techniques and worked examples searchable without loading them on every request. Its first lines give the location of each topic. [Sources and licenses](skills/rory/SOURCES.md) record the upstream revisions and changes.
+- Python 3.9+ unpacks the selected workflow locally. The full install is about 99 MiB including a photo library. Verified files are cached under `~/.cache/rory` by default. Set `RORY_CACHE` to a private writable directory to override it.
+- The host reads the prompts and invokes tools. Actual delegation depends on the host's permissions and capabilities. If a specialist definition is unregistered, Rory gives it to a fresh general-purpose worker. If a tool is unavailable, Rory follows the documented fallback and flags the gap.
+- Some workflows need Bash and Git, Node.js, a browser or access to an authorized service. Visual craft uses Node 22+ and a Chromium browser for full inspection. Design's launcher can download a checksum-verified engine on first use. The install leaves global hooks and assistant configuration alone. Rory runs the applicable checks during the task.
+- [Source credits and changes](skills/rory/SOURCES.md) and the [package manifest](skills/rory/packages/manifest.json) identify all 91 prompt files, including the two host editions of Design. Each ZIP preserves the original paths without advertising dozens of commands to the host.
 
-## Work on Rory
+## Verify or develop
 
-For development, `./install.sh` links this checkout to both personal skill directories. Use it in place of the package install. It leaves an existing installation untouched. Run `./install.sh --uninstall` to remove links owned by the checkout.
+For a local checkout, `./install.sh` links both personal skill directories if free. Use `./install.sh --uninstall` to remove only those links. For an existing package install, use the skills command above to update.
 
 ```sh
+python3 skills/rory/scripts/rory.py verify
 python3 tests/check.py
 ./tests/install.sh
-npx skills add . --list
+python3 tests/hosts.py  # optional, with both CLIs installed
 ```
 
-Run the [practice tasks](tests/scenarios.md) in fresh sessions to check behavior. When editing the handbook, run `python3 tests/check.py --index` to refresh its line numbers.
+The host check uses discovery only. The [practice tasks](tests/scenarios.md) exercise behavior in fresh sessions.
+
+To compare packages with original source trees, place the pinned files under `<directory>/<key>-sources/` using the keys in the manifest. Only the selected paths in [the builder](tools/build.py) are required. Run `python3 tools/build.py <directory> --check` with the GitHub CLI available. It fetches the Git tree metadata and compares each selected file's Git blob, archived bytes and mode. Omit `--check` to rebuild. Use `--offline` with matching cached recursive Git tree responses named `<key>-tree.json`.

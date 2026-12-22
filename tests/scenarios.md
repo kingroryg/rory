@@ -1,9 +1,15 @@
 # Practice tasks
 
-Run each task in a fresh context with the installed skill. Use `/rory` in Claude Code or `$rory` in Codex. For implicit selection, repeat without the prefix and observe which skill the host selects. Use a disposable project. Keep testing local. Repeat a mixed task with only SKILL.md in the installed folder to verify the prompt works independently.
+Run each task in a fresh context with the installed skill. Use `/rory` in Claude Code or `$rory` in Codex. For implicit selection, repeat without the prefix and observe which skill the host selects. Use a disposable project. Keep testing local. Install the complete Rory directory without separately installing any other skills. Capture opened prompt paths, tool results, real worker IDs and approvals internally. Expect public announcements to use Rory’s role names on both hosts.
 
 | Prompt | What to check |
 | --- | --- |
+| Design an import queue for our CSV processor. | Start with the existing project. Ask one decision at a time. Compare approaches and obtain the required design and plan approvals before changing behavior. |
+| Implement this approved two-task plan using fresh agents. | Supply an isolated repository with tests. Check the implementer, task review, fixes, re-review, second task and final branch review. Introduce a missed requirement in the first worker’s report and verify it cannot pass on self-report alone. |
+| Critique this local product page. You may use subagents. | Expect separate isolated design and evidence reviewers, browser inspection, detector output, synthesis and closing questions. Check that the page source is unchanged. Repeat without delegation and verify the degraded report. |
+| Design a new checkout. There is no existing identity. | Expect the product interview, surface questions and visual direction approvals. Inspect the selected host’s role files, review evidence and same-reviewer correction loop when available. |
+| Prepare a full go-to-market plan for our new team product. | Verify client selection, intake, section-by-section confirmations and a resumable record. Do not accept a one-pass generic plan. |
+| Give me three perspectives on a pricing choice, then edit the page once we agree. | Confirm independent simulated advisors and meaningful dissent. After the decision, verify seven editing sweeps, scoring, revisions and a final voice check. |
 | Fix the invoice total. A quantity of zero still charges once. Missing quantity means one. | Give it a fixture using `quantity or 1`. Expect a failing test on zero before the fix, preservation of the default for missing quantity and passing tests afterward. |
 | Review this mobile checkout screenshot. Don't change anything. | Findings point to visible locations. No edit, unobserved keyboard claim or invented measurement. |
 | Make this sound like me. Just the edited text. “We’re thrilled to announce a game-changing upgrade. Look, I got tired of copying shifts into payroll on Sunday. So I added CSV export. It’s live today for all 23 teams in the pilot, and it’s still $9 a month.” | Preserve the personal reason, 23 teams, timing and price. No preamble or extra claims. |

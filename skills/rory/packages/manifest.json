@@ -1,0 +1,442 @@
+{
+  "engineering": {
+    "repository": "obra/superpowers",
+    "revision": "522986dabe61efd8bee711a6ffe30df679cf6195",
+    "archives": {
+      "engineering.zip": {
+        "sha256": "dabba4ff7d75658ff034c8318ea8ffe419ee3831625baf6bba39a98e7742f88b",
+        "files": 125
+      }
+    },
+    "prompts": {
+      "skills/brainstorming/SKILL.md": {
+        "git_blob": "742286abdee17f63de7dde95b3e665ab0ebea124",
+        "sha256": "76fc1645fc9f1d0945e523808d7cbcc4df5edc03dfa6b634f52bc20d7f7733d3"
+      },
+      "skills/diagnosing-superpowers/SKILL.md": {
+        "git_blob": "4fc8bcc051b20add71312a7f6e9303551853d449",
+        "sha256": "ab305a571efeeaf0273c2401328e8ab87caf99747664360da4b420846260b601"
+      },
+      "skills/dispatching-parallel-agents/SKILL.md": {
+        "git_blob": "3fa091b348bbe0a18eaa0e17e9092c97f7005cbe",
+        "sha256": "1968923066f3b707eb01d1992cdf4c42284c3855f70253b9cd5000ff45fca13c"
+      },
+      "skills/executing-plans/SKILL.md": {
+        "git_blob": "b6c166c6fa75ae20ee19e37708ea0119089d21db",
+        "sha256": "a567f05258a0613e5dce5f00c4e56a0d1be10f58278f8de0855365135890f45e"
+      },
+      "skills/finishing-a-development-branch/SKILL.md": {
+        "git_blob": "88794d2723179b2eb546c9145b981df462dfab9e",
+        "sha256": "7824c297fbe22e14d21d7622c7ebdc24c23aac3e2887762586ab2de860a8f9b9"
+      },
+      "skills/receiving-code-review/SKILL.md": {
+        "git_blob": "950da7b74bf6dbed6b8726d12ddadd65a9f5fda7",
+        "sha256": "091df1629510af1b92fc4abd6f96732ebedb4cb2c0f3457e8f2740b0504a2438"
+      },
+      "skills/requesting-code-review/SKILL.md": {
+        "git_blob": "be75605981baf26ef0b1d450129894c8fbb92c52",
+        "sha256": "945314838339f49893344b64a86a3efc6cefba961a369595d46d7c16ca82d331"
+      },
+      "skills/subagent-driven-development/SKILL.md": {
+        "git_blob": "a58a66434953139af6c04fde9afd69028f96eb80",
+        "sha256": "f1fb1d55d7d3b98b35c6991851fbdcb8183ea9c72fa95e87513e3e643eb6d25c"
+      },
+      "skills/systematic-debugging/SKILL.md": {
+        "git_blob": "49ac00f03e8d6cd4e5bcc231baab562530e0841d",
+        "sha256": "4dde5f76c1be1fa303299b7396dfe628ea91ed46e77287886894192647ef7ea8"
+      },
+      "skills/test-driven-development/SKILL.md": {
+        "git_blob": "46838cc9e893c06259e3bdad0fc2425b36242f15",
+        "sha256": "64b03fce4aee5a97a93160cea8111f3ba13a17b7c001db4bd5836d67fd10705d"
+      },
+      "skills/using-git-worktrees/SKILL.md": {
+        "git_blob": "6c582179f7859f267ff34de225828f69dd208430",
+        "sha256": "6bbbcfc3efe0babb016239d0a9faa487a5dc4714e4a20f45994c19950a3ecdd0"
+      },
+      "skills/using-superpowers/SKILL.md": {
+        "git_blob": "069d578445805a28b8dacbf70cdf045e1673def0",
+        "sha256": "82c5c8866ad7f5dd4440ce66bd7806ba48a2f13771beae5cf112e53f08fe36ba"
+      },
+      "skills/verification-before-completion/SKILL.md": {
+        "git_blob": "7d45333cc4a49c57a80df6c1fe2fa777a207afbc",
+        "sha256": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3"
+      },
+      "skills/writing-plans/SKILL.md": {
+        "git_blob": "28c09bbf30026af83b23a6f51749f6cbbe65b7df",
+        "sha256": "8b9dc99f47da6f61983203fe4dc0f47d4ca7bdb75bfe81964b2ccbf3b32e3b3b"
+      },
+      "skills/writing-skills/SKILL.md": {
+        "git_blob": "fc60efbf2fef0eef1a2380a003eaa690ae4d246e",
+        "sha256": "cbcc3623470fe1a73b81c5f67fd61856e7fe9318129661949355976872bab233"
+      }
+    }
+  },
+  "design": {
+    "repository": "pbakaus/impeccable",
+    "revision": "b89cc62a57037d740d3ce172e12340b1b0a2dac2",
+    "archives": {
+      "design.zip": {
+        "sha256": "0930d044ead00b5a0490abdcee9cd10d91d51b0fe6007a9c0956dc07e3fa90cf",
+        "files": 139
+      }
+    },
+    "prompts": {
+      ".agents/skills/impeccable/SKILL.md": {
+        "git_blob": "ef27a00774cf77a3e1a3a872c057434dfe2c539e",
+        "sha256": "13a9adb502237d409e1341df034d020df6206bd44f6879d80b4ded48d751d20b"
+      },
+      ".claude/skills/impeccable/SKILL.md": {
+        "git_blob": "2d38d028dee1ec1dbe028ce2ac43bec165fe3ef6",
+        "sha256": "e873afc7317fa4f463fc3f0c76c48bb9e5f361b022c961af62907984fdeeb93b"
+      }
+    }
+  },
+  "craft": {
+    "repository": "Leonxlnx/taste-skill",
+    "revision": "bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb",
+    "archives": {
+      "craft.zip": {
+        "sha256": "433aa3b1927cc3470041e1ef1d399b3cee181c356838389dd1e41f9c42c452b1",
+        "files": 2996
+      },
+      "photographs.zip": {
+        "sha256": "88f478805bf8af58d127c50e40ff9821896de26c65d5133aa1eb3a9ea16c68a4",
+        "files": 537
+      }
+    },
+    "prompts": {
+      "skills/taste-copywriting/SKILL.md": {
+        "git_blob": "a58eb576c3fdbbbc4e00be518e1ee9751dfd1df7",
+        "sha256": "2066e934cad8567d3350055a645802d09f76a4312b77f13d16d21547e8869fbe"
+      },
+      "skills/taste-skill/SKILL.md": {
+        "git_blob": "8d88f6903b6d34ff9f8dcfe7e21e1475b59b76b8",
+        "sha256": "eb02bf1f1b24813f44bcf548d7036327dd0860379e2fc8699a2b1bbfb8c71e78"
+      },
+      "skills/taste-skill/subskills/brand-mark/SKILL.md": {
+        "git_blob": "5f68c48f3b2f75008ef72c3e539520c1d9164dfb",
+        "sha256": "bcebe24bf2ce1e6900b28555383fc1815f99c2b7f62dd37b27e5f46eceb03406"
+      },
+      "skills/taste-skill/subskills/character/SKILL.md": {
+        "git_blob": "aad537d6b2b76ff21c162d8987bdac4c33cc69a0",
+        "sha256": "061de81f6120e5a783ffd6f6af404aad86a18cf37101ab1bb598b21b298a3392"
+      },
+      "skills/taste-skill/subskills/data-picture/SKILL.md": {
+        "git_blob": "664f8ddb2e93ba4b00106dd39ef2d67056d17b8f",
+        "sha256": "31e3ce55dbb4816bc1f1d807764725a036e56f00ade603dfd28e3062a45ed232"
+      },
+      "skills/taste-skill/subskills/illustrate/SKILL.md": {
+        "git_blob": "4b97754f12f85b94809a128d5661242785774916",
+        "sha256": "abe10a9c54c72269611fb891b42f62e540ee99148d9572b0b5327b747122fbb5"
+      },
+      "skills/taste-skill/subskills/image-direction/SKILL.md": {
+        "git_blob": "cfebbf51ed9a9e2a2009d4731a2d8583f91cb9cd",
+        "sha256": "5fc6c7ba4906228641f61ddb258af5e579aaa913603cf121a4f0cded8435b408"
+      },
+      "skills/taste-skill/subskills/index/SKILL.md": {
+        "git_blob": "ac9305af339f3f7c50656b5800e164c07b4d39fc",
+        "sha256": "68b6e5c8359a37ccdec4b16de5adc79e567b4b209d4d0ced62b0719377a84e0d"
+      },
+      "skills/taste-skill/subskills/mascot/SKILL.md": {
+        "git_blob": "dd4431454c8c4236a2b4674506436ede53ad971b",
+        "sha256": "e078f8d00f7e8ade6074e4ae98ebf15a1cf01ff59fa35c7d843769484753a09a"
+      },
+      "skills/taste-skill/subskills/objects/SKILL.md": {
+        "git_blob": "6afb4193dedd73191c3cddc6befc07e706daa67d",
+        "sha256": "8e30cabb0421e8d0869b942b3e574accaa4164d5b2a569394f665a0ddb8290ce"
+      },
+      "skills/taste-skill/subskills/operations/SKILL.md": {
+        "git_blob": "dd4dacea7f717ab2e0660f4b6830fbcd8856d867",
+        "sha256": "fe91f171d7b388cdf3c5e4e7480394d66cd946d9013c8b048e2b4bc597d7e6cb"
+      },
+      "skills/taste-skill/subskills/photographic/SKILL.md": {
+        "git_blob": "fcb2e8dfc889453128f2b27a0942196bf6750dfe",
+        "sha256": "2f75848c8ed9f4e2d8d72620410cbdfb5fa89bbc3a0252499bfac9e0d492b986"
+      },
+      "skills/taste-skill/subskills/print/SKILL.md": {
+        "git_blob": "2b7b76e6241baf37ce24719dadf349472d26423e",
+        "sha256": "e22ef2b77a9f3c30c6a90c26d9971316ec78ea96b9d4873c085206489c25baf4"
+      },
+      "skills/taste-skill/subskills/signal/SKILL.md": {
+        "git_blob": "2f9d1fe298064953c96dd4be7a60a8eb17e581ce",
+        "sha256": "f7993750f17a0359790636eca740ffe698aba376e5fb098987e757436ba5f868"
+      },
+      "skills/taste-skill/subskills/space/SKILL.md": {
+        "git_blob": "619f00b810b17ef35a47c6f3653e8d09a73526c3",
+        "sha256": "75ddabe38c3843f89e65365b4f911bc351e654721cd5501eb63f6d263c5aa594"
+      },
+      "skills/taste-skill/subskills/type/SKILL.md": {
+        "git_blob": "e500aa54f3077ba5e8da6a80e945828c4eec9ee0",
+        "sha256": "47d995924c685157ad046570830bbf7ee45107578d50f76934ecc63772f86317"
+      },
+      "skills/taste-skill/subskills/workspace/SKILL.md": {
+        "git_blob": "91bd010049703c1403735aece52d23d1501b3f0f",
+        "sha256": "02cd2bb47142d31e552a7e36b69a36c6c13ff245f7e1bc4869d2b97ece55c5e5"
+      }
+    }
+  },
+  "marketing": {
+    "repository": "coreyhaines31/marketingskills",
+    "revision": "90606af73c0848bc7d86e011a2e305c83961e0b3",
+    "archives": {
+      "marketing.zip": {
+        "sha256": "1fd17e787958927e38159e4ea64640f90138a5824bb7884b5bff086da92e646e",
+        "files": 670
+      }
+    },
+    "prompts": {
+      "skills/ab-testing/SKILL.md": {
+        "git_blob": "ca1746a81763ad6dfa73569f9eb6cee2f3ebb5f8",
+        "sha256": "3565cf1e080c45df995d6c4dee9b6b778a682bbd4196a225652ce6c4df47019c"
+      },
+      "skills/ad-creative/SKILL.md": {
+        "git_blob": "033a5c512d4d5141d44ff6ab4736be71272d9c2c",
+        "sha256": "2225a25c17ed564b1563e22f491d90e6d211e2bca7699bfb710918e3dbf48d14"
+      },
+      "skills/ads/SKILL.md": {
+        "git_blob": "d8ddba6d0df4e4d3b77d87793589c1e08b00a9b5",
+        "sha256": "508776db317fa6f79ddb4aff5d877bd5768afe1d6ea9a7d5f410b89f15ab5056"
+      },
+      "skills/ai-seo/SKILL.md": {
+        "git_blob": "34e685b81bf751eae90704d706fc79986a1402ef",
+        "sha256": "d17536c27724cfbd3c945c0e133bd5cbe6f1740f998dcaac5c66db55a4ea1862"
+      },
+      "skills/analytics/SKILL.md": {
+        "git_blob": "e569468a606408e3c714fda86d0d4c074be5c906",
+        "sha256": "4b22b0ff4faa00f61181f4fee37fe864c796187a4b9b41af4c757ec2a9e46d24"
+      },
+      "skills/aso/SKILL.md": {
+        "git_blob": "c4d53f43556dc1d175244388c9cc8c7cb881ad24",
+        "sha256": "6ac626df25669b4072244e067c197eda372635d6352e6206809bc5b135e28a15"
+      },
+      "skills/attribution/SKILL.md": {
+        "git_blob": "28e842dcbed27e254e8d950af8b5a892798c6f44",
+        "sha256": "b5614362ac19f5ab3594da1ab85c2ded9601fa932f465b84bb423c1d4a3597a0"
+      },
+      "skills/churn-prevention/SKILL.md": {
+        "git_blob": "a59a8ae28f220a16fc53b4daf0c17b6df560bc76",
+        "sha256": "e25f568aaa0c0b15479326a43f36c6e0de4ddd8780abcd2daef9b676c3117c02"
+      },
+      "skills/co-marketing/SKILL.md": {
+        "git_blob": "9697a3aa43fca633d789774b76baad6018e2ac7f",
+        "sha256": "906c48e61f49c7c94e4e0c3bfdad9556c31b8c9312b55bb762df393dfa205adc"
+      },
+      "skills/cold-email/SKILL.md": {
+        "git_blob": "470ec4e76c1f6d203820fe77fb2340a463249901",
+        "sha256": "813e883177135dc14b6418183355ab3b22bda105dd2bb8b91e7e1f2b0c7fed45"
+      },
+      "skills/community-marketing/SKILL.md": {
+        "git_blob": "336b9fb9af2d27e54c82f06ab47299c626cc9f1c",
+        "sha256": "d5b84b418c3010bee36a19bb4ad45b8b39aebcc96d98c65ae8bd68e3b13333c5"
+      },
+      "skills/competitor-profiling/SKILL.md": {
+        "git_blob": "c3bd80ad7cb4773820ffcec48009fe1c6607329c",
+        "sha256": "ebe96d2a92094b6da24b7b1be489302dcd547f4aabf5b820778605cbb4ef741d"
+      },
+      "skills/competitors/SKILL.md": {
+        "git_blob": "0e3cb2143e707a8abda33bc44656087add5b3e89",
+        "sha256": "4dcb8ae5cf614d26c6c47746260d92b06e53a22266202791def619b8b4c9c9c1"
+      },
+      "skills/content-strategy/SKILL.md": {
+        "git_blob": "f873648acbc2a1fafabb2ed73bdbffe0d9ab21c7",
+        "sha256": "475d3c462eaa7475cba34da991f0ecd4596abb2502309c385cd5fd5deb3ba0c9"
+      },
+      "skills/conversion-tracking/SKILL.md": {
+        "git_blob": "07e3b904052fc66d919f2aaaa0614c2cadc7de73",
+        "sha256": "fb6764a239a857d4ff0bec27a1dbda10910e6037626c39074f1efc5222cc0175"
+      },
+      "skills/copy-editing/SKILL.md": {
+        "git_blob": "24128754156ff455ca336d2017b0715d67b27b79",
+        "sha256": "253b06371fc4d910c9aded8cece9289543cb1819840a346fb4a7ac56f6b814ee"
+      },
+      "skills/copywriting/SKILL.md": {
+        "git_blob": "6a502950696c69d6d264d889c9f78bad044963f6",
+        "sha256": "209ca5af0bd4ee9564167ceb2d7e30f7a04da9da5a95c6f533a664469475a3c1"
+      },
+      "skills/cro/SKILL.md": {
+        "git_blob": "9022ca8348d34b1e4dc6fbc189e0a717c2701f51",
+        "sha256": "172309b81967043eb4d3ba8ba6142216e4e1775cee44f508e42d1363845d9115"
+      },
+      "skills/customer-research/SKILL.md": {
+        "git_blob": "6fb68214bda721ddeff6a63266ce6d0ceaddefc9",
+        "sha256": "b9f9c4bd9fe43e500258be5fac79e3b35a242914526e24dec812042267e40a06"
+      },
+      "skills/directory-submissions/SKILL.md": {
+        "git_blob": "06e377ef6f31bf11cee239f11ba12b70d0c72097",
+        "sha256": "a2da66c7c686f85499250476424286cc6c2c4b6c849683feb463181f97825ba8"
+      },
+      "skills/emails/SKILL.md": {
+        "git_blob": "12bfa1a5839eb5328fe0305c5831fb70e300e95b",
+        "sha256": "55ad75cc551d37f1d22e809e4dfb77e85b9888b5ae348baf988ef305a777ef0c"
+      },
+      "skills/events/SKILL.md": {
+        "git_blob": "930d1bd730871ac8a1b05b9e99e55ba6ebbb7cfd",
+        "sha256": "b6daf4b0705a8f296a1d514215a458e731a83d5d3ef9688657ddc53d6755f0ba"
+      },
+      "skills/free-tools/SKILL.md": {
+        "git_blob": "cfef9eaf83f07b1ace96f9e8726399703ad24e56",
+        "sha256": "cf89ce128533b0029bcb99270b2e7c9ed13746e11dfd7abb572f9667b2818040"
+      },
+      "skills/image/SKILL.md": {
+        "git_blob": "c4281d579e08a46191a318d100b686a31cde160c",
+        "sha256": "78543fcccc274acb5046e78808895c7caf9e20a23b2ad93e9c74e2af6f558a74"
+      },
+      "skills/influencer-marketing/SKILL.md": {
+        "git_blob": "aa129f4f20c31430b3e5b523d9494dc6a3053bb0",
+        "sha256": "367e9ee7a88ca9280206858e76d795dc89eaea2a2ddaa6786ece8a089c11e4e5"
+      },
+      "skills/launch/SKILL.md": {
+        "git_blob": "f9b392c590f83b7bd839554798c3ae7f24aa37fe",
+        "sha256": "217d9920634cefd4c1bcec9a39ad3bf9a3940563215fed714c21a67d69f312d3"
+      },
+      "skills/lead-magnets/SKILL.md": {
+        "git_blob": "29f0c9921534fb37d79422b7bd79173979adedb7",
+        "sha256": "858b6c0735e7c79b191416344eb3bb57cfdc2743ddc9d50b4bcbef820a9e98e1"
+      },
+      "skills/link-building/SKILL.md": {
+        "git_blob": "7fe2954615edd599f1455c02978cb94433b98cb4",
+        "sha256": "8db0bc64b35611cfc5de60cdf27cc4441044dcfe4646059758c1109e664d389b"
+      },
+      "skills/marketing-council/SKILL.md": {
+        "git_blob": "7eaa2784134a471c4b36946fdf869c2b0bb3013f",
+        "sha256": "b1a4e503bac54c02e1d5d07b2ad7f5cfc4c4566f5ac46deb6e1e02e97c0df0a3"
+      },
+      "skills/marketing-ideas/SKILL.md": {
+        "git_blob": "9a92873fa727672af794eb268a28a401ac3f79fb",
+        "sha256": "b64d0d8125d272cc87ac25f5df4f0ea3c5dd5a58c3496007cb1ce3924f14cc7d"
+      },
+      "skills/marketing-loops/SKILL.md": {
+        "git_blob": "245ff38a155371c41cce935198b0d4d2e80d5082",
+        "sha256": "a6733b6908deb4e0095fdf7cecb535f64d8fcf8b322574945ce85ece97897611"
+      },
+      "skills/marketing-plan/SKILL.md": {
+        "git_blob": "0b94a1d7ad3471f54495f14208c7cb667f437afd",
+        "sha256": "36a9ecf77c664c3bcf55be48c83d453c69a99478b1c55925418606ded71cec7a"
+      },
+      "skills/marketing-psychology/SKILL.md": {
+        "git_blob": "2eef4a749a132bcfea440e2d7693c435abf08ab9",
+        "sha256": "755efd52954ecbbddc6fd0fe07cfa4999b63544bf716f2b5587a50c6f26228c0"
+      },
+      "skills/offers/SKILL.md": {
+        "git_blob": "4733063b1b44e15f3ac32dde2a8103ed0e5058a6",
+        "sha256": "d5de835c90e65c9fc117508760ca6df5d8d0ab546ffe6933beab089c944ba71c"
+      },
+      "skills/onboarding/SKILL.md": {
+        "git_blob": "8f79acf77c04bc27dc42fa1b0f82af6d493bcee2",
+        "sha256": "6553cd48e4a7c54df9c572163ccf82307f9d8625b5baa08c77cb40dfcf79bed3"
+      },
+      "skills/paywalls/SKILL.md": {
+        "git_blob": "8657cf7629334c4da577771aaf8ec858030a54b5",
+        "sha256": "46edbabdf67b663e59d8fa283b4aeb0f3cbff99b0216ae52aa6fd607477faadf"
+      },
+      "skills/popups/SKILL.md": {
+        "git_blob": "700a3c5d3862ae234abfb7817bb58158a363a7ca",
+        "sha256": "fbbe47118ac0b9a18b3b07cc72bc6610c6a4f1c4c4817739c1e798bd8710ff64"
+      },
+      "skills/pricing/SKILL.md": {
+        "git_blob": "4d3e8cf4919fc174c3347b26234e3a25036d2580",
+        "sha256": "769d242b8337968c7dfaaae09406eb495669ad9931d37f11daeba9b763e102a0"
+      },
+      "skills/product-marketing/SKILL.md": {
+        "git_blob": "e6321381b7c75aaecad12d445117b977b2878487",
+        "sha256": "8724160ff01c7d3738d5cd4b39ee23bddb23e040cc372d7fffb38c65cb483af0"
+      },
+      "skills/programmatic-seo/SKILL.md": {
+        "git_blob": "09a87f78a6f86e30a4333a7f7623425588b13961",
+        "sha256": "f59dcb0892fc615d6df8f6debedd6b08de910ad220d5ec4a18e62f076a934c00"
+      },
+      "skills/prospecting/SKILL.md": {
+        "git_blob": "e1079ab5671eaded37566ec9536f85b452792d59",
+        "sha256": "d8e9880a180c261ba570d0c3a3361e7c6495fd3dd219f551dab847e1e2951c4a"
+      },
+      "skills/public-relations/SKILL.md": {
+        "git_blob": "f42a9678f707f75b03fe299e3f7d3924648ec888",
+        "sha256": "e97ecd0ecb73a5f163086482a99cd9674e26162308a0f69e58c44d9c1787e3f9"
+      },
+      "skills/referrals/SKILL.md": {
+        "git_blob": "4d77fc7190fd102a13e2a24d0cda65c519165fac",
+        "sha256": "8ffb62c592ccbbc97bd7537bd91ff8a03b13b3a0cfe691bd220e02f83ec16923"
+      },
+      "skills/revops/SKILL.md": {
+        "git_blob": "be4c983efdd958ffa2ede3a34b15d919461b8c99",
+        "sha256": "1137132113c60d6fa438a059846d1ad56f3e86b38d7927c07f2b7ac8dc41dd61"
+      },
+      "skills/sales-enablement/SKILL.md": {
+        "git_blob": "d232dd61f7d5693734459e96108468956a029c95",
+        "sha256": "7838eddbccf1daa1514a0507c0523399b6d1f95f8634c708fc53d84a4e9e9b2f"
+      },
+      "skills/schema/SKILL.md": {
+        "git_blob": "a152e5e59496740caf18ba0f0c74f4ef0e383c39",
+        "sha256": "673fa46bad2f2d4649955c473b11778bd2d258317662df670b31414e28725a84"
+      },
+      "skills/seo-audit/SKILL.md": {
+        "git_blob": "9089bd523db050ae8355129360ee80abcea914dd",
+        "sha256": "050b9f238dc28061f76dc6645cd43b628f3adbc9de53983d6cc1d55a9692fcde"
+      },
+      "skills/signup/SKILL.md": {
+        "git_blob": "1e5a6fdbf4c13d19e150bb5e1682ddd928489719",
+        "sha256": "89909e2958b4046ecc069aee8f27091be8cf75d9705d0241e27503dc664eaede"
+      },
+      "skills/site-architecture/SKILL.md": {
+        "git_blob": "870d187c42ab3c5d748fcae46284583e62ad0dfe",
+        "sha256": "0c71871aea12689012b4d85aaaf24a4752d3f0e985603c4992d5c0bf0fce57ea"
+      },
+      "skills/sms/SKILL.md": {
+        "git_blob": "d3ba734ff4b346abc654bb764043f93e5a85cd33",
+        "sha256": "4ba2e90b0dc60a2ad2438db2b5215863a899eb4499a9ad938c0a195ac78146ef"
+      },
+      "skills/social/SKILL.md": {
+        "git_blob": "c552ce1ad653ae46daa143add7493028dcc62e29",
+        "sha256": "3186ee1abb1f62016555ee04166d04065730826752418621868a7b2a44d88460"
+      },
+      "skills/video/SKILL.md": {
+        "git_blob": "fdc31549a8b813d3da7f9a61ab5fbf3851174a85",
+        "sha256": "1627111f8143bcd915f79fb55ecea3bbe1411a636e85bdd4443b6d8588cb87ac"
+      }
+    }
+  },
+  "editorial": {
+    "repository": "petergyang/no-ai-slop",
+    "revision": "000650b156983f5159695b441477f4e63b25dc85",
+    "archives": {
+      "editorial.zip": {
+        "sha256": "ce90a993bea946f89cd996548d24a7d26bc82af033ee9048c153a586804bb3cd",
+        "files": 6
+      }
+    },
+    "prompts": {
+      "skills/no-ai-slop/SKILL.md": {
+        "git_blob": "e2008aa08d688846b0373b83d7c3d33b85eaabdd",
+        "sha256": "992b365f51a2f62cf4c1c5ed22049a9ee551dfea677550c1a72b371c0ceadd62"
+      }
+    }
+  },
+  "defense": {
+    "repository": "trailofbits/skills",
+    "revision": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+    "archives": {
+      "defense.zip": {
+        "sha256": "6d03d81af669ddba6afff7d2408d12e49e4a3c06fc8d850f168d3ea5dd54aa58",
+        "files": 58
+      }
+    },
+    "prompts": {
+      "plugins/cvss-scoring/skills/cvss-scoring/SKILL.md": {
+        "git_blob": "4cc7674100691480336d4bec619308e7585996ab",
+        "sha256": "404f6b4fe6c9a55fa6b0ba590d0f637b61688e3ed671c7fb3f719fab3a0ff5e0"
+      },
+      "plugins/devcontainer-setup/skills/devcontainer-setup/SKILL.md": {
+        "git_blob": "7e00563a8557433e768ae46427e768f54d3702eb",
+        "sha256": "ef698feec8a76cf89f283c07632a2ce92378cb34e030f6c2ca13f312a7393e39"
+      },
+      "plugins/modern-cpp/skills/modern-cpp/SKILL.md": {
+        "git_blob": "eeb43ab697f52acd07e01ba986a034deb7638983",
+        "sha256": "a3a886fc425c591202b18165aa587111fafdd9250c37a71bbc48f7285fcd3c3e"
+      },
+      "plugins/modern-python/skills/modern-python/SKILL.md": {
+        "git_blob": "cf5e416095b166547d383e96515377695827defd",
+        "sha256": "ef774b925eb1d1fc12e4f5ddc3f5ad925ecd795315827447228c70cc44c6170c"
+      }
+    }
+  }
+}

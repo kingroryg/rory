@@ -1,101 +1,155 @@
-"""Run offline checks, or refresh the handbook contents with --index."""
-
-import argparse
-import re
+#!/usr/bin/env python3
+"""Offline packaging, dispatch and cache regression checks. Run from any directory."""
+from concurrent.futures import ThreadPoolExecutor
+from hashlib import sha1, sha256
+import json
+import os
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL = ROOT / "skills" / "rory"
-ENTRY = SKILL / "SKILL.md"
-BOOK = SKILL / "HANDBOOK.md"
-SOURCES = SKILL / "SOURCES.md"
+SKILL = ROOT / "skills/rory"
+PACKAGES = SKILL / "packages"
+MANIFEST = json.loads((PACKAGES / "manifest.json").read_bytes())
+COUNTS = {"engineering": 15, "design": 2, "craft": 17, "marketing": 52, "editorial": 1, "defense": 4}
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(SKILL / "scripts"))
+import rory
 
 
-def check(condition, message):
-    if not condition:
-        raise SystemExit(message)
+def route(name):
+    return (SKILL / f"workflows/{name}.md").read_text()
 
 
-def headings(body):
-    """Return chapter and section locations, ignoring code and example headings."""
-    fence = None
-    for number, line in enumerate(body.splitlines(), 1):
-        marker = re.match(r"^ *(`{3,}|~{3,})", line)
-        if marker:
-            if fence is None:
-                fence = marker[1]
-            elif marker[1].startswith(fence):
-                fence = None
-        elif not fence and line.startswith("# "):
-            yield number, line[2:].upper()
-        elif not fence and line.startswith("## "):
-            yield number, "  " + line[3:]
-    check(not fence, "Unclosed code block in handbook")
+class PackageTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory(prefix="rory scratch ")
+        self.addCleanup(temp.cleanup)
+        self.work = Path(temp.name)
+        self.env = dict(os.environ, RORY_CACHE=str(self.work / "test cache"))
 
+    def load(self, *args, fail=False):
+        result = subprocess.run([sys.executable, str(SKILL / "scripts/rory.py"), "prepare", *args],
+                                cwd=self.work, env=self.env, capture_output=True, text=True)
+        if fail:
+            self.assertNotEqual(result.returncode, 0)
+            self.assertEqual(result.stdout, "")
+            return result.stderr
+        self.assertEqual(result.returncode, 0, result.stderr)
+        directory = Path(result.stdout.strip())
+        self.assertTrue(directory.is_absolute() and directory.is_dir())
+        return directory
 
-def check_book(refresh):
-    text = BOOK.read_text(encoding="utf-8")
-    header, content = text.split("## Contents by line\n\n```text\n", 1)
-    header += "## Contents by line\n\n```text\n"
-    _, body = content.split("\n```\n\n", 1)
-    topics = list(headings(body))
-    check(len(topics) > 0, "Missing handbook topics")
-    offset = len(header.splitlines()) + len(topics) + 2
-    index = "\n".join(f"{line + offset:>5}  {label}" for line, label in topics)
-    expected = header + index + "\n```\n\n" + body
-    if refresh and expected != text:
-        BOOK.write_text(expected, encoding="utf-8")
-    else:
-        check(expected == text, "Refresh the handbook with python3 tests/check.py --index")
-    return len(topics)
+    def test_one_public_skill(self):
+        self.assertEqual(list((ROOT / "skills").rglob("SKILL.md")), [SKILL / "SKILL.md"])
+        main = (SKILL / "SKILL.md").read_text()
+        self.assertTrue(main.startswith("---\nname: rory\n"))
+        self.assertNotRegex(main.lower(), r"superpowers|impeccable|taste-skill|no-ai-slop|trailofbits")
+        for n in COUNTS:
+            file = "marketing" if n == "editorial" else n
+            self.assertIn(f"workflows/{file}.md", main)
+            self.assertIn(f"prepare {n}", route(file))
+        self.assertIn("allow_implicit_invocation: true", (SKILL / "agents/openai.yaml").read_text())
 
+    def test_exact_inputs(self):
+        self.assertEqual(set(COUNTS), set(MANIFEST))
+        self.assertEqual({f.name for f in PACKAGES.glob("*.zip")},
+                         {n for b in MANIFEST.values() for n in b["archives"]})
+        for name, info in MANIFEST.items():
+            with self.subTest(workflow=name):
+                self.assertIn(info["revision"], (SKILL / "SOURCES.md").read_text())
+                prompts = {}
+                for path, data, mode in rory.entries(info):
+                    self.assertNotIn("reverse-engineer-marketing", path.parts)
+                    if path.name == "loop-catalog.md":
+                        self.assertNotIn(b"The growth-move watch loop", data)
+                    if path.name == "SKILL.md":
+                        prompts[path.as_posix()] = {
+                            "sha256": sha256(data).hexdigest(),
+                            "git_blob": sha1(b"blob %d\0" % len(data) + data).hexdigest(),
+                        }
+                self.assertEqual(len(prompts), COUNTS[name])
+                self.assertEqual(prompts, info["prompts"])
 
-def check_links(file):
-    urls = re.findall(r"\]\(([^)]+)\)", file.read_text(encoding="utf-8"))
-    for url in urls:
-        parsed = urlsplit(url)
-        if parsed.scheme or not parsed.path or parsed.path.startswith("/"):
-            continue
-        dest = (file.parent / unquote(parsed.path)).resolve()
-        boundary = SKILL if SKILL in file.parents else ROOT
-        check(boundary in dest.parents and dest.exists(), f"Bad link in {file.name} to {url}")
+    def test_engineering_handoffs(self):
+        skills = self.load("engineering") / "skills"
+        for module in skills.glob("*/SKILL.md"):
+            self.assertIn(module.parent.name, route("engineering"))
+        for ref in ("codex", "claude-code"):
+            self.assertTrue((skills / f"using-superpowers/references/{ref}-tools.md").is_file())
+        tasks = skills / "subagent-driven-development"
+        for prompt in ["implementer-prompt.md", "task-reviewer-prompt.md", "re-review-prompt.md",
+                       "references/fix-loop.md", "references/final-review.md"]:
+            self.assertTrue((tasks / prompt).is_file())
+        if not shutil.which("bash"):
+            self.skipTest("Bash is required for plan helpers")
+        plan = self.work / "approved plan.md"
+        plan.write_text("# Orders\n\n## Global Constraints\nKeep cents.\n\n### Task 1: Sum\nDo the sum.\n"
+                        "\n### Task 2: Export\nSeparate exporter.\n")
+        brief = self.work / "task 1.md"
+        subprocess.run(["bash", str(tasks / "scripts/task-brief"), str(plan), "1", str(brief)],
+                       check=True, cwd=self.work, stdout=subprocess.PIPE)
+        self.assertIn("Keep cents.", brief.read_text())
+        self.assertIn("Do the sum.", brief.read_text())
+        self.assertNotIn("Separate exporter.", brief.read_text())
 
+    def test_design_roles_and_simultaneous_load(self):
+        self.assertIn("--host", self.load("design", fail=True))
+        with ThreadPoolExecutor(2) as workers:
+            a, b = workers.map(lambda host: self.load("design", "--host", host), ["codex", "claude"])
+        self.assertNotEqual((a / "SKILL.md").read_bytes(), (b / "SKILL.md").read_bytes())
+        for d, agents, extension in [(a, a / "agents", "toml"), (b, b.parents[1] / "agents", "md")]:
+            self.assertEqual(d.parents[2], a.parents[2])
+            roles = list(agents.glob("*." + extension))
+            self.assertEqual(len(roles), 5)
+            for role in roles:
+                self.assertIn(role.name, route("design"))
+            for p in ["reference/init.md", "reference/new-work.md", "reference/critique.md",
+                      "reference/new-work-world.md", "reference/component-review.md", "scripts/impeccable"]:
+                self.assertTrue((d / p).is_file(), p)
+            if os.name != "nt":
+                self.assertTrue(os.access(d / "scripts/impeccable", os.X_OK))
 
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--index", action="store_true", help="Rebuild the handbook topic index")
-    args = parser.parse_args()
-    check(list((ROOT / "skills").rglob("SKILL.md")) == [ENTRY], "Expected a single skill")
-    text = ENTRY.read_text(encoding="utf-8")
-    _, header, body = text.split("---\n", 2)
-    check("name: rory" in header.splitlines(), "Invalid skill name")
-    check(re.search(r'^description: ".{1,1024}"$', header, re.M), "Invalid description")
-    check(len(text.splitlines()) < 500, "Keep the main skill under 500 lines")
-    check("allow_implicit_invocation: true" in (SKILL / "agents/openai.yaml").read_text(),
-          "Check Codex implicit invocation")
-    for marker in ("AGENTS.md", "CLAUDE.md", "spawn_agent", "Explore", "sequentially",
-                   "Red.", "Green.", "Refactor.", "Critique", "Detect only.", "A/B",
-                   "regression assertion", "Deliver one result"):
-        check(marker in body, f"Missing native behavior: {marker}")
-    for old in ("library/", "references/", "prompt.md", "open the specific local prompts"):
-        check(old not in body.lower(), f"Unexpected dependency: {old}")
-    check(not re.search(r"\]\([^)]+\.md", body), "Keep operating instructions self-contained")
-    check(set(SKILL.rglob("*.md")) == {ENTRY, BOOK, SOURCES}, "Unexpected additional prompt files")
-    for path in SKILL.rglob("*"):
-        check(not path.is_symlink(), f"Unexpected symlink: {path}")
-        if path.is_file():
-            check(path.suffix in {".md", ".yaml", ".LICENSE", ".NOTICE"}, f"Unexpected file: {path}")
-            check(path.stat().st_size and not path.stat().st_mode & 0o111, f"Empty or executable: {path}")
-    topics = check_book(args.index)
-    for file in (ROOT / "README.md", ENTRY, BOOK, SOURCES):
-        check_links(file)
-    notes = SOURCES.read_text(encoding="utf-8")
-    for license_file in (SKILL / "licenses").iterdir():
-        check(license_file.name in notes, f"Uncredited source: {license_file.name}")
-    check(len(set(re.findall(r"/tree/([0-9a-f]{40})", notes))) >= 7, "Missing source revisions")
-    print(f"Verified one self-contained skill, both hosts, {topics} handbook entries and source links.")
+    def test_other_routes(self):
+        marketing = self.load("marketing")
+        actual = {x.parent.name for x in marketing.glob("skills/*/SKILL.md")}
+        self.assertEqual(actual, set(re.findall(r"\| `([a-z-]+)` \|$", route("marketing"), re.M)))
+        self.assertTrue((marketing / "tools/clis/README.md").is_file())
+        self.assertTrue((self.load("editorial") / "skills/no-ai-slop/eval.md").is_file())
+        defense = self.load("defense")
+        for p in defense.glob("plugins/*/skills/*/SKILL.md"):
+            self.assertIn(p.parent.name, route("defense"))
+        kit = self.load("craft") / "skills/taste-skill"
+        self.assertEqual(len(list(kit.glob("assets/photos/img/*"))), 537)
+        for script in ("style", "gate", "look"):
+            self.assertTrue((kit / f"scripts/{script}.mjs").is_file())
+
+    def test_detect_changed_cache(self):
+        directory = self.load("engineering")
+        self.assertEqual(directory, self.load("engineering"))
+        (directory / "skills/brainstorming/SKILL.md").write_text("bad cache")
+        self.assertIn("RORY_CACHE", self.load("engineering", fail=True))
+
+    def test_refuse_tampering_and_path_escape(self):
+        with ZipFile(self.work / "fixture.zip", "w") as z:
+            z.writestr("../outside", b"data")
+        old = rory.PACKAGES
+        self.addCleanup(setattr, rory, "PACKAGES", old)
+        rory.PACKAGES = self.work
+        info = {"files": 1, "sha256": "bad"}
+        bundle = {"archives": {"fixture.zip": info}, "prompts": {}}
+        with self.assertRaisesRegex(ValueError, "Checksum"):
+            list(rory.entries(bundle))
+        info["sha256"] = sha256((self.work / "fixture.zip").read_bytes()).hexdigest()
+        with self.assertRaisesRegex(ValueError, "Unsafe"):
+            list(rory.entries(bundle))
 
 
 if __name__ == "__main__":
-    main()
+    unittest.main(verbosity=2)

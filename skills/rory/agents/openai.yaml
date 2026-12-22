@@ -1,7 +1,7 @@
 interface:
   display_name: "Rory"
-  short_description: "Own product work from first decision to verified result"
-  default_prompt: "Use $rory to handle this end to end, delegate independent work where useful, and check the result."
+  short_description: "Coordinate engineering, design, marketing, writing and defense"
+  default_prompt: "Use $rory to own this request, run the relevant workflows, coordinate specialists, and verify the result."
 
 policy:
   allow_implicit_invocation: true

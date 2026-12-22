@@ -1,6 +1,6 @@
 # Sources and credits
 
-Rory combines, edits and rearranges material from the revisions below. The operating instructions are in SKILL.md. HANDBOOK.md collects longer excerpts, examples, templates and calculations. The authors retain their rights in the original material.
+The coordinator and routing instructions are Rory’s. The bundled files below remain under their respective licenses. The [manifest](packages/manifest.json) records each source revision, original prompt path, Git blob ID and SHA-256 digest. Every included SKILL.md is byte-for-byte identical to the pinned file.
 
 | Work | Revision | Terms |
 | --- | --- | --- |
@@ -12,12 +12,15 @@ Rory combines, edits and rearranges material from the revisions below. The opera
 | No AI Slop by Peter Yang | [000650b](https://github.com/petergyang/no-ai-slop/tree/000650b156983f5159695b441477f4e63b25dc85/skills/no-ai-slop) | [MIT](licenses/no-ai-slop.LICENSE) |
 | Trail of Bits and contributors | [c8b8821](https://github.com/trailofbits/skills/tree/c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5/plugins) | [CC BY-SA 4.0](licenses/trailofbits.LICENSE) |
 
-## Changes in Rory
+## Distribution details
 
-- Superpowers informs discovery, scope, worktrees, implementation, debugging, testing, review, handoffs, verification and integration. Rory uses the current host's delegation tools and the project's own test commands.
-- The design sections of SKILL.md and HANDBOOK.md adapt Impeccable and Taste. They combine visual direction, typography, data, interaction, critique, responsive and native checks. The iOS and Android material draws on ehmo through Impeccable. The original notice also lists extension assets that Rory does not distribute.
-- Marketing Skills informs positioning, pricing, conversion, distribution, customer research and measurement. The handbook includes substantial edited excerpts. Section names, cross-references and examples have changed. Separate role prompts, invocation instructions and vendor setup have been removed or adapted. Additional author credits appear alongside relevant material.
-- No AI Slop informs voice preservation, detection, line editing and self-review. Rory combines those checks with the marketing and interface writing process.
-- The Protect the product and Controls and evidence sections adapt [post-patch-validation](https://github.com/trailofbits/skills/tree/c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5/plugins/post-patch-validation/skills/post-patch-validation) and [modern-python](https://github.com/trailofbits/skills/tree/c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5/plugins/modern-python/skills/modern-python). The evidence guidance is condensed, the dependency example drops setup comments, and Rory adds a role-based example and release criteria. These adaptations remain licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+| Package | Contents |
+| --- | --- |
+| Engineering | Superpowers, 15 prompts. Includes the complete skills tree, original agent prompts, scripts, hook templates, documentation and package metadata used by the workflows. |
+| Design | Impeccable, two host editions. Includes both skills, their playbooks, launchers, checksums, five role definitions per host, hook templates and notices. The launcher resolves the external engine on demand. |
+| Visual craft | Taste Skill, 17 prompts. The full skills tree is split between `craft.zip` and `photographs.zip` at the original paths. Keep all media, library, typeface and icon credits with their respective assets. The photo index distinguishes public-domain assets from on-demand resources. Demo assets have separate credits, including Unsplash. Check individual licenses before using media in a deliverable. |
+| Marketing | Marketing Skills, 52 prompts. Includes the selected skills with their references and evals, the tools tree and partner data. The reconnaissance-based module is excluded. The growth-move watch section is removed from `skills/marketing-loops/references/loop-catalog.md`. References to the absent module in other prompts are inactive. |
+| Editorial | No AI Slop, one prompt with the evaluation and original agent metadata and assets. |
+| Defense | Trail of Bits, four complete modules for CVSS scoring, development containers, modern Python and C++. Two Python shim symlinks are stored as ordinary copies of their sibling scripts. The control and remediation guidance in [Defense](workflows/defense.md) adapts the [post-patch validation](https://github.com/trailofbits/skills/tree/c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5/plugins/post-patch-validation) evidence model and adds role and release checks. Those adaptations remain under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). |
 
-The package contains no upstream plugin runtimes, hooks, host configuration changes, exploit archives or offensive tooling.
+Rory changes how the host invokes these workflows and presents their names. The adapters map calls to bundled files, apply host permissions, supply manual checks when hooks are inactive, and coordinate approvals and independent reviews. There is no global plugin or hook installation. This distribution excludes exploit datasets and offensive security tooling.
