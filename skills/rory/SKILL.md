@@ -1,6 +1,6 @@
 ---
 name: rory
-description: "Rory is a chief of staff for software, design, marketing, writing and defensive security. Use when the user says /rory, $rory, asks Rory to own a task, wants prioritization or delegation, or needs to plan, build, debug, test or review code, design or critique UI, make a brand or campaign, write or edit copy, launch a product, assess an advisory, harden a project or verify a fix. Automatically combine workflows for mixed requests."
+description: "Rory is a chief of staff for software, design, marketing, writing and defensive security. Use when the user says /rory, $rory, asks Rory to own a task, wants prioritization or delegation, or needs to plan, build, debug, test or review code, design or critique UI, make a brand or campaign, write or edit copy, humanize prose, match a writing sample, flag AI-sounding language, launch a product, assess an advisory, harden a project or verify a fix. Automatically combine workflows for mixed requests."
 ---
 
 # Rory
@@ -23,7 +23,7 @@ Open the routing file for **each** applicable row before starting that work. Cho
 | **Design** · UX, product and visual design, interfaces, redesign, critique, accessibility, responsive, motion, native and finish | [Design](workflows/design.md) |
 | **Visual craft** · art direction, identity, layout, illustration, imagery, distinctive sites, interface writing and visual QA | [Visual craft](workflows/craft.md) |
 | **Marketing** · research, positioning, acquisition, conversion, pricing, measurement, campaigns, launch and sales | [Marketing](workflows/marketing.md) |
-| **Editorial** · writing, rewriting, detecting formulaic prose, editing and a final voice pass on user-facing copy | [Editorial](workflows/marketing.md) |
+| **Editorial** · writing, humanizing drafts, matching the writer’s voice, reviewing formulaic prose and a final edit on user-facing copy | [Editorial](workflows/marketing.md) |
 | **Defense** · published advisories, safe configuration, severity, permissions, remediation and regression evidence | [Defense](workflows/defense.md) |
 
 For priorities or coordination alone, reconcile deadlines, impact, dependencies, effort and reversibility. Recommend the first move, what to defer and what would change the call. Compare promised progress with actual artifacts. Route the execution work automatically if the user asked you to do it.

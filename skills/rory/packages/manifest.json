@@ -398,16 +398,26 @@
   "editorial": {
     "repository": "petergyang/no-ai-slop",
     "revision": "000650b156983f5159695b441477f4e63b25dc85",
+    "additional_sources": {
+      "voice": {
+        "repository": "blader/humanizer",
+        "revision": "772ddef05eaca885ea74a24eb3ff56c96a200a3b"
+      }
+    },
     "archives": {
       "editorial.zip": {
-        "sha256": "ce90a993bea946f89cd996548d24a7d26bc82af033ee9048c153a586804bb3cd",
-        "files": 6
+        "sha256": "c8b44a4c47b2fa0075fb9af45228015625b4f9fb59ba7b6de8753b3f4e0feced",
+        "files": 12
       }
     },
     "prompts": {
       "skills/no-ai-slop/SKILL.md": {
         "git_blob": "e2008aa08d688846b0373b83d7c3d33b85eaabdd",
         "sha256": "992b365f51a2f62cf4c1c5ed22049a9ee551dfea677550c1a72b371c0ceadd62"
+      },
+      "voice/SKILL.md": {
+        "git_blob": "64965f62df71424f22830047a1914f0c228de207",
+        "sha256": "c9eeeb780531b412312b4649be974920306daa8676568e1be7ba7fddf33cb5d5"
       }
     }
   },

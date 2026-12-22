@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "skills/rory"
 PACKAGES = SKILL / "packages"
 MANIFEST = json.loads((PACKAGES / "manifest.json").read_bytes())
-COUNTS = {"engineering": 15, "design": 2, "craft": 17, "marketing": 52, "editorial": 1, "defense": 4}
+COUNTS = {"engineering": 15, "design": 2, "craft": 17, "marketing": 52, "editorial": 2, "defense": 4}
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(SKILL / "scripts"))
 import rory
@@ -50,7 +50,7 @@ class PackageTests(unittest.TestCase):
         self.assertEqual(list((ROOT / "skills").rglob("SKILL.md")), [SKILL / "SKILL.md"])
         main = (SKILL / "SKILL.md").read_text()
         self.assertTrue(main.startswith("---\nname: rory\n"))
-        self.assertNotRegex(main.lower(), r"superpowers|impeccable|taste-skill|no-ai-slop|trailofbits")
+        self.assertNotRegex(main.lower(), r"superpowers|impeccable|taste-skill|no-ai-slop|humanizer|trailofbits")
         for n in COUNTS:
             file = "marketing" if n == "editorial" else n
             self.assertIn(f"workflows/{file}.md", main)
@@ -127,7 +127,6 @@ class PackageTests(unittest.TestCase):
                         "--event-name", "generate_lead", "-o", str(recipe)], cwd=self.work,
                        check=True, capture_output=True)
         self.assertIn("G-EXAMPLE00", str(json.loads(recipe.read_bytes())["containerVersion"]["tag"]))
-        self.assertTrue((self.load("editorial") / "skills/no-ai-slop/eval.md").is_file())
         defense = self.load("defense")
         for p in defense.glob("plugins/*/skills/*/SKILL.md"):
             self.assertIn(p.parent.name, route("defense"))
@@ -135,6 +134,27 @@ class PackageTests(unittest.TestCase):
         self.assertEqual(len(list(kit.glob("assets/photos/img/*"))), 537)
         for script in ("style", "gate", "look"):
             self.assertTrue((kit / f"scripts/{script}.mjs").is_file())
+
+    def test_combined_editorial(self):
+        bundle = MANIFEST["editorial"]
+        source = bundle["additional_sources"]["voice"]
+        self.assertEqual(source["repository"], "blader/humanizer")
+        self.assertIn(source["revision"], (SKILL / "SOURCES.md").read_text())
+        self.assertEqual(set(bundle["prompts"]), {"skills/no-ai-slop/SKILL.md", "voice/SKILL.md"})
+        instructions = route("marketing").split("## Editorial\n", 1)[1]
+        for path in [*bundle["prompts"], "skills/no-ai-slop/eval.md"]:
+            self.assertIn("$W/" + path, instructions)
+        root = self.load("editorial", "--host", "codex")
+        self.assertEqual(root, self.load("editorial", "--host", "claude"))
+        self.assertTrue((root / "skills/no-ai-slop/eval.md").is_file())
+        self.assertTrue((root / "voice/tests/edits.md").is_file())
+        self.assertEqual((root / "voice/LICENSE").read_bytes(),
+                         (SKILL / "licenses/humanizer.LICENSE").read_bytes())
+        voice = root / "voice/SKILL.md"
+        self.assertEqual(re.findall(r"^### (\d+)\. ", voice.read_text(), re.M),
+                         [str(i) for i in range(1, 27)])
+        voice.write_text("shortened")
+        self.assertIn("RORY_CACHE", self.load("editorial", fail=True))
 
     def test_detect_changed_cache(self):
         directory = self.load("engineering")

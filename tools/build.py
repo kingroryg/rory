@@ -25,6 +25,13 @@ SOURCES = {
                 ("plugins/modern-python/", "plugins/modern-cpp/", "plugins/cvss-scoring/",
                  "plugins/devcontainer-setup/")),
 }
+# Each additional checkout lives in its own subdirectory of the parent bundle.
+ADDITIONAL_SOURCES = {
+    "editorial": {
+        "voice": ("blader/humanizer", "772ddef05eaca885ea74a24eb3ff56c96a200a3b",
+                  ("SKILL.md", "agents/", "assets/", "tests/edits.md")),
+    },
+}
 PHOTOS = "skills/taste-skill/assets/photos/img/"
 CATALOG = "skills/marketing-loops/references/loop-catalog.md"
 
@@ -73,27 +80,37 @@ def digest(data):
 
 
 def build(name, location, offline, output):
-    repo, rev, selections = SOURCES[name]
-    entries = checked_tree(location / f"{name}-tree.json", repo, rev, offline)
-    root = location / f"{name}-sources"
+    sources = {"": SOURCES[name], **ADDITIONAL_SOURCES.get(name, {})}
+    metadata, inputs = {}, []
+    for prefix, (repo, rev, selections) in sources.items():
+        key = prefix or name
+        tree = checked_tree(location / f"{key}-tree.json", repo, rev, offline)
+        inputs.append((prefix, location / f"{key}-sources", tree, selections))
+        metadata[prefix] = {"repository": repo, "revision": rev}
     prompts = {}
     parts = [name] + (["photographs"] if name == "craft" else [])
     archives = {}
     for part in parts:
         target = output / (part + ".zip")
-        subset = {p: e for p, e in entries.items() if p.startswith(PHOTOS) == (part == "photographs")}
         with ZipFile(target, "w") as z:
-            for path, data, mode, sha in files(root, subset, selections):
-                if path.endswith("/SKILL.md"):
-                    prompts[path] = {"git_blob": sha, "sha256": digest(data)}
-                info = ZipInfo(path)
-                info.create_system = 3
-                info.external_attr = int(mode, 8) << 16
-                z.writestr(info, data, compress_type=ZIP_DEFLATED, compresslevel=6)
+            for prefix, root, tree, selections in inputs:
+                subset = {p: e for p, e in tree.items() if p.startswith(PHOTOS) == (part == "photographs")}
+                for path, data, mode, sha in files(root, subset, selections):
+                    if prefix:
+                        path = f"{prefix}/{path}"
+                    if path.endswith("/SKILL.md"):
+                        prompts[path] = {"git_blob": sha, "sha256": digest(data)}
+                    info = ZipInfo(path)
+                    info.create_system = 3
+                    info.external_attr = int(mode, 8) << 16
+                    z.writestr(info, data, compress_type=ZIP_DEFLATED, compresslevel=6)
             count = len(z.infolist())
         archives[target.name] = {"sha256": digest(target.read_bytes()), "files": count}
     print(name, len(prompts), "prompts,", sum(a["files"] for a in archives.values()), "files")
-    return {"repository": repo, "revision": rev, "archives": archives, "prompts": prompts}
+    result = metadata.pop("")
+    if metadata:
+        result["additional_sources"] = metadata
+    return {**result, "archives": archives, "prompts": prompts}
 
 
 def main():
@@ -101,17 +118,20 @@ def main():
     parser.add_argument("location", type=Path, help="Directory containing <workflow>-sources/ roots")
     parser.add_argument("--offline", action="store_true", help="Use saved gh api <workflow>-tree.json files")
     parser.add_argument("--check", action="store_true", help="Compare files and modes without writing packages")
+    parser.add_argument("--only", choices=SOURCES, help="Rebuild or check just one existing workflow")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp)
-        manifest = {n: build(n, args.location, args.offline, out) for n in SOURCES}
+        names = [args.only] if args.only else SOURCES
+        manifest = {n: build(n, args.location, args.offline, out) for n in names}
+        if args.check or args.only:
+            current = json.loads((PACKAGES / "manifest.json").read_bytes())
+            if current.keys() != SOURCES.keys():
+                raise ValueError("Workflow list changed. Run a complete build.")
         if args.check:
-            current = json.loads((PACKAGES / "manifest.json").read_text())
-            if current.keys() != manifest.keys():
-                raise ValueError("Workflow list changed")
             for n, item in manifest.items():
-                for key in ("repository", "revision", "prompts"):
-                    if current[n][key] != item[key]:
+                for key in ("repository", "revision", "additional_sources", "prompts"):
+                    if current[n].get(key) != item.get(key):
                         raise ValueError(f"{n} {key} changed")
                 if item["archives"].keys() != current[n]["archives"].keys():
                     raise ValueError(f"{n} archive list changed")
@@ -128,6 +148,8 @@ def main():
                             if a.getinfo(p).external_attr != b.getinfo(p).external_attr or a.read(p) != b.read(p):
                                 raise ValueError(f"{filename} {p} changed")
             return
+        if args.only:
+            manifest = {**current, **manifest}
         PACKAGES.mkdir(parents=True, exist_ok=True)
         (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
         for file in out.iterdir():
