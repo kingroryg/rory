@@ -37,7 +37,9 @@ Use paper and PDF procedures where needed. Answer simple questions directly. For
 
 ## Coordinate real workers
 
-The next table and six steps apply only to these modes. For other procedures follow their own roles and stops. A single-source summary or narrow direct investigation needs no separate verifier.
+For all procedures, replace the JavaScript scheduler with native agent calls. Give each assigned role its full `$Q/.feynman/agents/<role>.md` and the guides. For paper drafts this includes `writer.md`. Preserve role limits, input boundaries and handoff order. Disclose missing independence if the host prevents delegation.
+
+The table, steps and efficiency rules below apply only to the three listed modes. Other procedures keep their own roles, formats and stops. A summary or narrow direct investigation needs no separate verifier.
 
 | Mode | Next action after the plan | After the lead writes the draft |
 | --- | --- | --- |
@@ -56,12 +58,11 @@ Use the original scale for larger tasks. Queue excess workers. Use direct mode o
 
 ## Avoid duplicate work
 
-- On Codex, use medium reasoning effort for bounded extraction or arithmetic when permitted. Keep full reasoning for synthesis, ambiguity and review. Keep the configured model. On Claude Code, overlap independent work through parallel Agent calls. Never poll a running agent when completion notifications are available.
-- Give researchers disjoint questions. Request terse cited rows, including uncertainty and contrary evidence. Skip repeated introductions and optional side analyses. Do not shrink evidence coverage to meet a length target.
-- Read each required instruction once per context. Recover clipped sections. For local work, batch the guide and allowed source reads. Keep research within the supplied evidence.
-- Batch related reads, queries and independent calls. Give each topic one owner. Carry source IDs, locators, observations and gaps forward. The verifier still checks the originals, numbers and citation support.
-- Use one concise Markdown deliverable. For a brief, put the comparison table in that report. Preserve all required plans, drafts, reviews and provenance. Copy the verified draft and change only affected passages. Do not produce extra formats, render a PDF or build a generator unless requested.
-- Use a sentence per plan item. Put each result in one table row. Use existing calculations and link source locations. Verify them independently. Omit repeated summaries. For short requests, put the conclusion directly above the matrix. Return the decision, decisive figures, limits and links in chat.
+- Route by requested deliverable. Stay in Research for a decision brief. Use the included writing guide. A technical topic alone does not require Engineering. Read internal aggregate reports directly. Filter raw public comments, reviews, social posts and news feeds before analysis.
+- Assign each question once. The lead owns the decision criteria and synthesis. While researchers work, prepare the comparison framework. Do not repeat their searches. Fill specific gaps after their results arrive. The verifier still checks every original source.
+- On Codex, set `reasoning_effort="medium"` for bounded extraction, calculation and citation checks when supported. Retain full reasoning for ambiguous claims, synthesis and review. Keep the configured model. Wait for notifications instead of polling.
+- Batch independent reads and queries. Read each guide once per context. Recover clipped sections. Use one sentence per plan item. Put each finding in one cited row with assumptions and caveats. Keep required evidence even when the response must be short.
+- Use one Markdown report with a comparison table. Keep all required plans, drafts, review and provenance records. Copy the draft for the next stage and edit only changed passages. Omit extra formats and generators unless requested. Return the decision, figures, limits and links.
 
 ## Keep the work within scope
 

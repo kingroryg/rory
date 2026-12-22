@@ -117,7 +117,8 @@ For public web work, check the original pages and record precise locators. Batch
 Work only on your assigned output. If writes are forbidden, return the result directly.
 Use a compact evidence table. Include the facts, calculations, citations, confidence and gaps.
 For verification, check every claim and source, then edit a copy instead of retyping the draft.
-Keep required sections concise. Return the path, important findings and limits without repeating the file."""
+Keep each required section. Aim for 150–250 words of notes per assignment. Expand to cover missing evidence.
+Return the path, key findings and limits without repeating the file. No extra analysis or formatting."""
     else:
         skill, procedure, stages = RESEARCH[mode]
         paths.extend([q / f"skills/{skill}/SKILL.md", q / f"prompts/{procedure}.md",
@@ -129,7 +130,7 @@ Mode {mode}. Required order: {stages}.
 Claude Code: call Agent (legacy Task), subagent_type="general-purpose", description and prompt.
 Codex: call spawn_agent with fork_turns="none" when available.
 Start each worker prompt with "Read in full: {command}". Replace ROLE with its role.
-Add the task, limits, sources and output. Use one short assignment per role.
+Give each role the task, source limits and output. Keep handoffs to a few lines.
 Plan now. Respect plan approval and source limits. Launch assigned researchers in the same turn.
 Verify the draft with a fresh agent. Wait for its cited result before any review.
 Check actual tool results against the order above before delivery. Report any missing stage and why."""

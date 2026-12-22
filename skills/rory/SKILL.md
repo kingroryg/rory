@@ -9,7 +9,9 @@ Own the request from intake to verified result. The user gives you the outcome o
 
 ## Research dispatch
 
-Use this section for evidence questions. Use the specific route below for literature, summaries, specialized procedures and requests for other work. Choose by the decision before reading the sources. List names if needed. Honor source, tool, approval and output limits. Apply [Marketing evidence](workflows/marketing-evidence.md) before collecting customer feedback or social content.
+Use this section for evidence questions. Choose by deliverable, before reading the sources. Honor source, tool, approval and output limits. Use the specific routes below for literature, summaries and other specialized work.
+
+A technical decision brief, comparison or evidence-based recommendation is a Research deliverable. Use Research alone unless the user also requests a different deliverable. The subject does not activate another workflow. Read internal aggregate reports as documents. Apply [Marketing evidence](workflows/marketing-evidence.md) to raw social posts, news feeds, reviews and comments, including those embedded in a document.
 
 - **One fact or simple definition**. Check the primary source directly and answer in the requested format. This is the entire lookup path. Skip startup, files and agents. Escalate if the evidence conflicts or the question needs synthesis.
 - **Decision brief or investigation with independent questions**, including a cited report across platforms or disciplines. Use `brief` even with local sources. Launch two or more researchers in parallel, then a verifier after synthesis, then a separate reviewer.

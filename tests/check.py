@@ -88,6 +88,8 @@ class PackageTests(unittest.TestCase):
         self.assertIn("(technical-english.md)", workflow)
         self.assertIn("spawn_agent", workflow)
         self.assertIn("Claude Code", workflow)
+        self.assertIn("$Q/.feynman/agents/<role>.md", workflow)
+        self.assertIn("writer.md", workflow)
 
     def test_research_dispatch(self):
         folder = self.load("research")
@@ -105,6 +107,8 @@ class PackageTests(unittest.TestCase):
                              (folder / f"prompts/{prompt}.md").read_text()):
                     self.assertEqual(result.count(text), 1)
                 dispatch = result.split("## Required native calls")[-1]
+                self.assertIn("aggregate reports", result)
+                self.assertIn("requested deliverable", result)
                 self.assertEqual(dispatch.splitlines()[2], f"Mode {mode}. Required order: {stages}.")
                 self.assertIn("general-purpose", dispatch)
                 self.assertIn("spawn_agent", dispatch)
