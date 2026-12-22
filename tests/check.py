@@ -121,6 +121,12 @@ class PackageTests(unittest.TestCase):
         actual = {x.parent.name for x in marketing.glob("skills/*/SKILL.md")}
         self.assertEqual(actual, set(re.findall(r"\| `([a-z-]+)` \|$", route("marketing"), re.M)))
         self.assertTrue((marketing / "tools/clis/README.md").is_file())
+        recipe = self.work / "local test.json"
+        subprocess.run([sys.executable, str(marketing / "skills/conversion-tracking/scripts/build_recipe.py"),
+                        "--tool", "typeform", "--send", "ga4", "--measurement-id", "G-EXAMPLE00",
+                        "--event-name", "generate_lead", "-o", str(recipe)], cwd=self.work,
+                       check=True, capture_output=True)
+        self.assertIn("G-EXAMPLE00", str(json.loads(recipe.read_bytes())["containerVersion"]["tag"]))
         self.assertTrue((self.load("editorial") / "skills/no-ai-slop/eval.md").is_file())
         defense = self.load("defense")
         for p in defense.glob("plugins/*/skills/*/SKILL.md"):
