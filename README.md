@@ -1,45 +1,47 @@
 # Rory
 
-One skill for Claude Code and Codex. Give Rory an outcome and it picks the workflows, coordinates independent work and checks the result.
+One product chief of staff for **Claude Code** and **Codex**.
 
-> /rory Fix the broken signup flow, make the error messages useful and draft a launch email. Keep the email as a draft.
+> /rory We’re launching Friday. Fix signup, make the errors useful, and draft an email based on what actually works.
 
-Rory traces the signup failure, adds a regression test and checks the repaired flow. It uses the product's own language for the error states and bases the email on what actually shipped.
+Rory reproduces the failure, writes a regression test and fixes the cause. It checks that someone can retry without losing their entries. Then it writes the email from the verified result. The draft stays unsent.
+
+Ask for a two-word button label and you get a two-word button label.
 
 ## Install
 
-Install for both agents across your projects with the [skills.sh CLI](https://skills.sh/docs/cli).
+Install [Rory from skills.sh](https://skills.sh/kingroryg/rory/rory) for both agents.
 
 ```sh
 npx skills add kingroryg/rory --skill rory -g -a codex claude-code
 ```
 
-Choose one agent by keeping just its name after `-a`. For a project install, replace `-g` with `--project`. Start a fresh session if Rory doesn't appear immediately.
+Use just one agent name after `-a` for a single host. Replace `-g` with `--project` for a project install. Start a new session if needed.
 
 | Host | Try it |
 | --- | --- |
-| [Claude Code](https://code.claude.com/docs/en/skills) | `/rory Prioritize these launch blockers and fix the first one.` |
-| [Codex](https://developers.openai.com/codex/skills/) | `$rory Redesign the pricing page, keep the prices and test mobile checkout.` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `/rory Make this pricing page easier to compare. Keep the prices. Check it on a phone.` |
+| [Codex](https://developers.openai.com/codex/skills/) | `$rory We have 90 minutes. Prioritize the release blockers and fix the first one.` |
 
-Both hosts can select skills from a natural-language request. Use the explicit name to guarantee that Rory is the entry point. The specialist prompts travel with the skill. No separate plugin installs or API keys are needed to read them.
+Natural-language activation depends on the host. Using the explicit name gets you Rory directly.
 
-## What Rory chooses
+## How it works
 
-| Request | Workflow |
-| --- | --- |
-| “I have two hours before the pilot. What comes first?” | [Chief of staff](skills/rory/references/coordination.md) weighs impact, deadlines and dependencies, then identifies the next action. |
-| “Find out why CI flakes and fix it.” | [Engineering](skills/rory/references/engineering.md) uses Superpowers for debugging, testing and verification. |
-| “Polish this dashboard without changing its identity.” | [Design](skills/rory/references/design.md) combines Impeccable and Taste with responsive and interaction checks. |
-| “Rewrite the hero in my voice. Leave the rest alone.” | [Marketing and writing](skills/rory/references/marketing.md) selects from 45 Marketing Skills prompts and uses No AI Slop for the final edit. |
-| “Does this vendor advisory affect our locked version? Check the fix.” | [Defensive security](skills/rory/references/defense.md) uses primary sources and Trail of Bits guidance on patch evidence. |
+The full working process lives in [one SKILL.md](skills/rory/SKILL.md). Rory can work from that file alone. It combines the relevant steps automatically, without asking you to select another skill.
 
-The [entry point](skills/rory/SKILL.md) routes by intent. A copy-only request stays in writing. A new signup page can combine copy, design, implementation and verification. When the host supports delegation and permits it, Rory can spawn subagents with separate scopes. Otherwise it runs the steps in sequence. Access to projects, browsers and connected services comes from the host.
+- **Decide and delegate.** Reconcile the brief with current evidence. Separate independent tasks, assign ownership and check the combined result.
+- **Build and debug.** Trace the cause, watch a regression test fail, implement the smallest fix, review the diff and rerun checks.
+- **Design.** Choose the visual hierarchy for the task. Check real content, interaction, accessibility and responsive layouts.
+- **Write and launch.** Find the buyer's reason to switch. Keep the author's voice. Shape the offer, choose channels and measure what changed.
+- **Protect the product.** Check published advisories, permissions, fixes and rollout evidence. Security work focuses on prevention and remediation.
 
-Security work covers prevention, advisory research, remediation and patch checks. Offensive workflows and exploit archives are outside the scope of this package.
+Rory uses the project rules and delegation tools available in each host. It can assign independent work to subagents and integrate the results. On a host without delegation it completes the steps itself.
 
-## Develop locally
+The optional [handbook](skills/rory/HANDBOOK.md) keeps detailed techniques and worked examples searchable without loading them on every request. Its first lines give the location of each topic. [Sources and licenses](skills/rory/SOURCES.md) record the upstream revisions and changes.
 
-To work directly from a checkout, use `./install.sh` instead of the package install. It links the checkout into both personal skill directories. Use `--codex` or `--claude` for just one. Run `./install.sh --uninstall` to remove links owned by that checkout. It leaves existing installations alone.
+## Work on Rory
+
+For development, `./install.sh` links this checkout to both personal skill directories. Use it in place of the package install. It leaves an existing installation untouched. Run `./install.sh --uninstall` to remove links owned by the checkout.
 
 ```sh
 python3 tests/check.py
@@ -47,4 +49,4 @@ python3 tests/check.py
 npx skills add . --list
 ```
 
-The [source notes](skills/rory/SOURCES.md) record upstream revisions, licenses and adaptations. The [practice tasks](tests/scenarios.md) exercise routing, scope and verification.
+Run the [practice tasks](tests/scenarios.md) in fresh sessions to check behavior. When editing the handbook, run `python3 tests/check.py --index` to refresh its line numbers.
